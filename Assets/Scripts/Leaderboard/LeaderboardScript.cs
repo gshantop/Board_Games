@@ -55,6 +55,9 @@ public class LeaderboardScript : MonoBehaviour
             bool hasEntry = i < entries.Count;
             Entry entry = hasEntry ? entries[i] : null;
 
+            // Only the places that somebody has taken are shown
+            nameTexts[i].transform.parent.gameObject.SetActive(hasEntry);
+
             nameTexts[i].text = hasEntry ? entry.name : "---";
             if (hasEntry && playerName != "" && entry.name == playerName)
                 nameTexts[i].color = playerColor;
