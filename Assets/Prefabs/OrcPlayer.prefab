@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 3815043738054097365}
   - component: {fileID: 2645915259188546554}
   - component: {fileID: 7285731946956874438}
+  - component: {fileID: 8212827968624664483}
   m_Layer: 0
   m_Name: OrcPlayer
   m_TagString: Untagged
@@ -300,3 +301,25 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_renderer: {fileID: 2385964065422533221}
   m_maskType: 0
+--- !u!114 &8212827968624664483
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6064627284103522894}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 269d78fa22ba2810debd4b88d8073a9f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerName: 
+  isHuman: 0
+  characterIndex: 0
+  tileIndex: 0
+  skipTurns: 0
+  goodTiles: 0
+  badTiles: 0
+  rolls: 0
+  feetOffset: 3
+  hopHeight: 0.25

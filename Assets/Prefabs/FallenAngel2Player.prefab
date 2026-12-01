@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 4320618304234560755}
   - component: {fileID: 2040543657962858781}
   - component: {fileID: 7936671304949559533}
+  - component: {fileID: 2249383200957488601}
   m_Layer: 0
   m_Name: FallenAngel2Player
   m_TagString: Untagged
@@ -300,3 +301,25 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_renderer: {fileID: 3391471094751602345}
   m_maskType: 0
+--- !u!114 &2249383200957488601
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8013068343143022182}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 269d78fa22ba2810debd4b88d8073a9f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerName: 
+  isHuman: 0
+  characterIndex: 0
+  tileIndex: 0
+  skipTurns: 0
+  goodTiles: 0
+  badTiles: 0
+  rolls: 0
+  feetOffset: 3
+  hopHeight: 0.25
