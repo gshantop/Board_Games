@@ -13,7 +13,7 @@ public class GameManagerScript : MonoBehaviour
     public SoundEffectsScript sounds;
     public TurnMarkerScript turnMarker;
 
-    // How long one hop from tile to tile takes (Settings > Move speed changes it)
+    // How long one hop from tile to tile takes at normal speed (Settings > Move speed changes it)
     public float stepDuration = 0.32f;
     // How long a computer player "thinks" before it throws the dice
     public float botThinkTime = 0.9f;
@@ -33,10 +33,6 @@ public class GameManagerScript : MonoBehaviour
 
     void Start()
     {
-        // Move speed from the Settings scene (1 = normal speed)
-        float moveSpeed = Mathf.Clamp(PlayerPrefs.GetFloat("MoveSpeed", 1f), 0.5f, 2f);
-        stepDuration /= moveSpeed;
-
         players = playerSpawner.SpawnPlayers(board);
         hud.Setup(players, board.LastIndex);
 
@@ -175,6 +171,11 @@ public class GameManagerScript : MonoBehaviour
         int direction = steps >= 0 ? 1 : -1;
         int count = Mathf.Abs(steps);
 
+        // Move speed from Settings (1 = normal), read every time, so a change in the pause window works at once
+        float duration = stepDuration / Mathf.Clamp(PlayerPrefs.GetFloat("MoveSpeed", 1f), 0.5f, 2f);
+        if (run)
+            duration *= 0.7f;
+
         player.SetAnimation(run ? "run" : "walk");
 
         for (int i = 0; i < count; i++)
@@ -183,7 +184,7 @@ public class GameManagerScript : MonoBehaviour
             if (next < 0 || next > board.LastIndex)
                 break;
 
-            yield return player.HopTo(board.GetTile(next), run ? stepDuration * 0.7f : stepDuration, sounds);
+            yield return player.HopTo(board.GetTile(next), duration, sounds);
             hud.RefreshPlayers();
 
             if (player.tileIndex == board.LastIndex)
