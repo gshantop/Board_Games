@@ -88,7 +88,8 @@ public class ChooseCharacterScript : MonoBehaviour
 
     public void Play()
     {
-        characterName = inputField.GetComponent<TMPro.TMP_InputField>().text;
+        // Spaces around the name are removed, so a name made only of spaces is not accepted
+        characterName = inputField.GetComponent<TMPro.TMP_InputField>().text.Trim();
         if(characterName.Length > 2)
         {
             PlayerPrefs.SetInt("SelectedCharacter", characterIndex);
