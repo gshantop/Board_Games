@@ -85,6 +85,9 @@ public class SettingsScript : MonoBehaviour
     {
         effectsSource.volume = volume;
         PlayerPrefs.SetFloat("EffectsVolume", volume);
+
+        // When Settings is opened from the paused game, the game sounds change too
+        SoundEffectsScript.SetVolumeEverywhere(volume);
     }
 
     // The buttons call these two instead of MusicScript itself,

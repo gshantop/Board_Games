@@ -59,7 +59,7 @@ public class DiceRollScript : MonoBehaviour
             // Waiting for a throw
             transform.Rotate(Vector3.up, idleSpinSpeed * Time.deltaTime, Space.World);
 
-            if (canRoll && Input.GetMouseButtonDown(0) && !IsPointerOverUI() && IsClicked())
+            if (canRoll && !PauseScript.IsPaused && Input.GetMouseButtonDown(0) && !IsPointerOverUI() && IsClicked())
                 RollDice();
         }
     }

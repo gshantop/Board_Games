@@ -61,7 +61,7 @@ public class GameManagerScript : MonoBehaviour
         hud.SetTime(GameTime);
 
         // The space key throws the dice too
-        if (waitingForDice && dice.canRoll && !dice.IsRolling && Time.timeScale > 0f &&
+        if (waitingForDice && dice.canRoll && !dice.IsRolling && !PauseScript.IsPaused &&
             Input.GetKeyDown(KeyCode.Space))
             dice.RollDice();
     }

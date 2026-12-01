@@ -41,15 +41,17 @@ public class SceneChangerScript : MonoBehaviour
         else
         {
             // A short wait, so the click sound can still be heard
-            yield return new WaitForSeconds(0.4f);
+            // (real time, because the game can be paused when a scene is changed)
+            yield return new WaitForSecondsRealtime(0.4f);
         }
 
+        Time.timeScale = 1f;
         SceneManager.LoadScene(sceneName, LoadSceneMode.Single);
     }
 
     IEnumerator Exit()
     {
-        yield return new WaitForSeconds(0.8f);
+        yield return new WaitForSecondsRealtime(0.8f);
 
         // UnityEditor only exists inside the editor, without this check the game cannot be built
 #if UNITY_EDITOR
@@ -76,7 +78,7 @@ public class SceneChangerScript : MonoBehaviour
     {
         if (string.Equals(action, "quit", StringComparison.OrdinalIgnoreCase))
         {
-            yield return new WaitForSeconds(0.5f);
+            yield return new WaitForSecondsRealtime(0.5f);
             PlayerPrefs.DeleteAll();
 #if UNITY_EDITOR
             if (UnityEditor.EditorApplication.isPlaying)

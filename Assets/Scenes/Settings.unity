@@ -384,6 +384,7 @@ GameObject:
   - component: {fileID: 255394765}
   - component: {fileID: 255394766}
   - component: {fileID: 255394767}
+  - component: {fileID: 1627235519}
   m_Layer: 0
   m_Name: ScriptHolder
   m_TagString: Untagged
@@ -4671,16 +4672,16 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
-        - m_Target: {fileID: 255394765}
-          m_TargetAssemblyTypeName: SceneChangerScript, Assembly-CSharp
-          m_MethodName: ChangeScene
-          m_Mode: 5
+        - m_Target: {fileID: 1627235519}
+          m_TargetAssemblyTypeName: OverlaySceneScript, Assembly-CSharp
+          m_MethodName: Back
+          m_Mode: 1
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
             m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
             m_IntArgument: 0
             m_FloatArgument: 0
-            m_StringArgument: MainMenu
+            m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
   - eventID: 3
@@ -9223,6 +9224,25 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &1627235519
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 255394761}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cd84145e48e56c9e75f34b6110ffd7e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  hideInOverlay:
+  - {fileID: 330585543}
+  - {fileID: 410087039}
+  - {fileID: 1016684364}
+  - {fileID: 177361905}
+  canvas: {fileID: 1749787124}
+  sceneChanger: {fileID: 255394765}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

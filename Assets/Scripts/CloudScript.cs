@@ -26,8 +26,9 @@ public class CloudScript : MonoBehaviour
     {
         Vector2 position = cloud.anchoredPosition;
 
-        position.x += speed * Time.deltaTime;
-        position.y = startY + Mathf.Sin((Time.time + timeOffset) * floatSpeed) * floatHeight;
+        // Unscaled time: the clouds keep moving when Settings is opened from the paused game
+        position.x += speed * Time.unscaledDeltaTime;
+        position.y = startY + Mathf.Sin((Time.unscaledTime + timeOffset) * floatSpeed) * floatHeight;
 
         // When the cloud has left the screen, it comes back in from the other side
         float edge = (sky.rect.width + cloud.rect.width) / 2f;
