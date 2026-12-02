@@ -12,6 +12,12 @@ public class GameManagerScript : MonoBehaviour
     public GameOverScript gameOver;
     public SoundEffectsScript sounds;
     public TurnMarkerScript turnMarker;
+    public ConfettiScript confetti;
+    public CameraShakeScript cameraShake;
+
+    // Extra rules: a six gives one more throw, a player who stops on somebody's tile pushes them back
+    public bool sixGivesExtraRoll = true;
+    public int bumpSteps = 2;
 
     // How long one hop from tile to tile takes at normal speed (Settings > Move speed changes it)
     public float stepDuration = 0.32f;
@@ -160,9 +166,44 @@ public class GameManagerScript : MonoBehaviour
             yield break;
         }
 
+        // Somebody already stands here - they are pushed back
+        yield return BumpOthers(player);
+
+        // A six gives one more throw (a bone trap still takes the next turn away)
+        if (sixGivesExtraRoll && rolledNumber == 6 && !extraTurn)
+        {
+            extraTurn = true;
+            hud.ShowMessage("SIX! Roll again", goodMessageColor);
+            Celebrate(player, 12);
+            yield return new WaitForSeconds(0.8f);
+        }
+
         player.SetAnimation("idle");
         hud.RefreshPlayers();
         yield return new WaitForSeconds(0.3f);
+    }
+
+    IEnumerator BumpOthers(PlayerPieceScript player)
+    {
+        // On the start tile everybody can stand together
+        if (bumpSteps <= 0 || player.tileIndex <= 0 || player.tileIndex >= board.LastIndex)
+            yield break;
+
+        foreach (PlayerPieceScript other in players)
+        {
+            if (other == player || other.tileIndex != player.tileIndex)
+                continue;
+
+            hud.ShowMessage(player.playerName + " bumps " + other.playerName + "! -" + bumpSteps, normalMessageColor);
+            PlayBad();
+            Shake(0.25f, 0.08f);
+            player.SetAnimation("attack");
+            other.SetAnimation("hurt");
+            yield return new WaitForSeconds(0.7f);
+
+            player.SetAnimation("idle");
+            yield return MovePlayer(other, -bumpSteps, false);
+        }
     }
 
     // Positive steps go forward, negative steps go back. The player stops at the start and at the finish.
@@ -201,6 +242,7 @@ public class GameManagerScript : MonoBehaviour
             case TileType.Forward:
                 player.goodTiles++;
                 PlayGood();
+                Celebrate(player, 18);
                 hud.ShowMessage("Lucky clover! +" + tile.steps, goodMessageColor);
                 player.SetAnimation("attack");
                 yield return new WaitForSeconds(0.7f);
@@ -210,6 +252,7 @@ public class GameManagerScript : MonoBehaviour
             case TileType.ExtraTurn:
                 player.goodTiles++;
                 PlayGood();
+                Celebrate(player, 18);
                 hud.ShowMessage("Magic crystal! Roll again", goodMessageColor);
                 player.SetAnimation("attack");
                 yield return new WaitForSeconds(0.9f);
@@ -219,6 +262,7 @@ public class GameManagerScript : MonoBehaviour
             case TileType.Back:
                 player.badTiles++;
                 PlayBad();
+                Shake(0.35f, 0.12f);
                 hud.ShowMessage("Hot lava! -" + tile.steps, badMessageColor);
                 player.SetAnimation("hurt");
                 yield return new WaitForSeconds(0.8f);
@@ -228,6 +272,7 @@ public class GameManagerScript : MonoBehaviour
             case TileType.SkipTurn:
                 player.badTiles++;
                 PlayBad();
+                Shake(0.35f, 0.1f);
                 hud.ShowMessage("Bone trap! Skip the next turn", badMessageColor);
                 player.skipTurns = 1;
                 player.SetAnimation("hurt");
@@ -250,6 +295,28 @@ public class GameManagerScript : MonoBehaviour
             sounds.BadTile();
     }
 
+    void Celebrate(PlayerPieceScript player, int pieces)
+    {
+        if (confetti != null)
+            confetti.Burst(player.transform.position + Vector3.up * 0.4f, pieces);
+    }
+
+    void Shake(float time, float amount)
+    {
+        if (cameraShake != null)
+            cameraShake.Shake(time, amount);
+    }
+
+    // Several bursts of confetti over the winner
+    IEnumerator WinConfetti(PlayerPieceScript winner)
+    {
+        for (int i = 0; i < 5; i++)
+        {
+            Celebrate(winner, 30);
+            yield return new WaitForSeconds(0.45f);
+        }
+    }
+
     IEnumerator FinishGame(PlayerPieceScript winner)
     {
         IsGameOver = true;
@@ -258,6 +325,7 @@ public class GameManagerScript : MonoBehaviour
 
         PlayerPieceScript human = players.Find(p => p.isHuman);
         bool humanWon = winner == human;
+        StartCoroutine(WinConfetti(winner));
 
         foreach (PlayerPieceScript p in players)
             p.SetAnimation(p == winner ? "attack" : (p == human ? "hurt" : "idle"));

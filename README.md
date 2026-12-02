@@ -14,7 +14,7 @@ Ceļā ir labie laukumi, kas palīdz, un kaitīgie laukumi, kas traucē.
 | **MainMenu** | Sākuma ekrāns ar pogām START / SETTINGS / LEADERBOARD / EXIT, tēla izvēle (7 tēli), vārda ievade, spēlētāju skaita izvēle (2–4). Animēti mākoņi un konfektes, kratāms kauliņš. |
 | **Settings** | Iestatījumi (sk. zemāk). Atveras no galvenās izvēlnes vai no spēles pauzes loga. |
 | **Leaderboard** | Labākās izspēles: vieta, tēla portrets, vārds, spēles laiks un punkti. Atveras no galvenās izvēlnes, pauzes loga vai spēles beigu loga. |
-| **Circus** | Pati spēle: cirka arēna ūdenī – ovāla trase no 28 apaļiem laukumiem uz smilšu arēnas ar sarkanbaltu malu, 3D kauliņš ar fiziku arēnas vidū, 2D tēli 3D pasaulē (2.5D). |
+| **Circus** | Pati spēle: cirka arēna ūdenī – kvadrātveida trase no 28 laukumiem uz smilšu arēnas ar sarkanbaltu malu un stabiņiem stūros, 3D kauliņš ar fiziku arēnas vidū, 2D tēli 3D pasaulē (2.5D). |
 
 ## Spēles noteikumi
 
@@ -31,10 +31,17 @@ Ceļā ir labie laukumi, kas palīdz, un kaitīgie laukumi, kas traucē.
 | **STOP** | kaulu lamatas | kaitīgais: nākamais gājiens tiek izlaists |
 | **START / FINISH** | zils / zelta | sākums un beigas |
 
-4. Uzvar tas, kurš pirmais sasniedz laukumu FINISH. Spēles beigās parādās logs ar rezultātu,
+4. Ja uzmet **6**, met vēlreiz.
+5. Ja apstājies laukumā, kur jau stāv cits spēlētājs, tu viņu **pagrūd 2 laukumus atpakaļ**
+   (START laukumā drīkst stāvēt visi kopā).
+6. Uzvar tas, kurš pirmais sasniedz laukumu FINISH. Spēles beigās parādās logs ar rezultātu,
    punktu aprēķinu un pogām PLAY AGAIN / LEADERBOARD / MAIN MENU.
 
 **Vadība:** pele (pogas, kauliņš), **Space** – mest kauliņu, **ESC** – pauze / atpakaļ.
+
+**Efekti:** konfeti (zvaigznes, sirdis, dimanti, monētas) uz labajiem laukumiem, uzmetot 6 un uzvarot;
+kameras trīcēšana uz kaitīgajiem laukumiem un pagrūžot; plīvojošs karodziņš pie FINISH; zvaigzne
+virs spēlētāja, kuram ir gājiens; laukumi iespiežas, kad uz tiem uzlec tēls.
 
 ### Punktu aprēķins
 
