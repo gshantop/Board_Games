@@ -21,12 +21,20 @@ public class TileScript : MonoBehaviour
     public int index;
 
     Vector3 basePosition;
+    float halfHeight = 0.15f;
     float bounceTimer = -1f;
     const float BounceTime = 0.25f;
 
     void Awake()
     {
         basePosition = transform.localPosition;
+
+        // The tile can be a cube (1 unit high) or a round cylinder (2 units high)
+        MeshFilter meshFilter = GetComponent<MeshFilter>();
+        float meshHalfHeight = meshFilter != null && meshFilter.sharedMesh != null
+            ? meshFilter.sharedMesh.bounds.extents.y
+            : 0.5f;
+        halfHeight = meshHalfHeight * transform.lossyScale.y;
     }
 
     public bool IsGood
@@ -45,7 +53,7 @@ public class TileScript : MonoBehaviour
         get
         {
             Vector3 center = transform.parent != null ? transform.parent.TransformPoint(basePosition) : basePosition;
-            return center + Vector3.up * (transform.lossyScale.y * 0.5f);
+            return center + Vector3.up * halfHeight;
         }
     }
 

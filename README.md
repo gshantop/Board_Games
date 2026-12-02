@@ -14,7 +14,7 @@ Ceļā ir labie laukumi, kas palīdz, un kaitīgie laukumi, kas traucē.
 | **MainMenu** | Sākuma ekrāns ar pogām START / SETTINGS / LEADERBOARD / EXIT, tēla izvēle (7 tēli), vārda ievade, spēlētāju skaita izvēle (2–4). Animēti mākoņi un konfektes, kratāms kauliņš. |
 | **Settings** | Iestatījumi (sk. zemāk). Atveras no galvenās izvēlnes vai no spēles pauzes loga. |
 | **Leaderboard** | Labākās izspēles: vieta, tēla portrets, vārds, spēles laiks un punkti. Atveras no galvenās izvēlnes, pauzes loga vai spēles beigu loga. |
-| **Circus** | Pati spēle: 28 laukumu trase uz koka galda ūdenī, 3D kauliņš ar fiziku, 2D tēli 3D pasaulē (2.5D). |
+| **Circus** | Pati spēle: cirka arēna ūdenī – ovāla trase no 28 apaļiem laukumiem uz smilšu arēnas ar sarkanbaltu malu, 3D kauliņš ar fiziku arēnas vidū, 2D tēli 3D pasaulē (2.5D). |
 
 ## Spēles noteikumi
 
@@ -109,7 +109,7 @@ Assets/
                 CursorScript, SkyScript, CloudScript, JiggleScript, SaveLoadScript
   Prefabs/      7 spēlētāju prefabi
   Animation/    tēlu un UI animācijas
-  Materials/    ūdens, galda un START/FINISH laukumu materiāli
+  Materials/    ūdens, arēnas, malas un laukumu materiāli
   Sprites/      tēli, portreti, UI, konfektes
 ```
 
@@ -126,7 +126,7 @@ Assets/
 - 2D Casual UI HD (UI pogas, paneļi, ikonas)
 - Sugar World (konfektes, piparkūku lācis, saldumu koki)
 - Cartoon Clouds clip art (mākoņi)
-- 25+ Free Stylized Textures – Game Buffs (laukumu, galda un ūdens tekstūras)
+- 25+ Free Stylized Textures – Game Buffs (laukumu, arēnas un ūdens tekstūras)
 - Dice d6 game ready PBR (3D kauliņš)
 - Pixel Cursors (kursori)
 - Free UI Click Sound Pack (skaņu efekti), Casual & Relaxing Game Music (mūzika)
