@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Shakes the camera for a moment (hot lava, bone trap, a bump from another player)
+// Shakes the camera for a moment (hot lava, bone trap, a portal that takes the player back)
 public class CameraShakeScript : MonoBehaviour
 {
     Vector3 basePosition;

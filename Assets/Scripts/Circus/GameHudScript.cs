@@ -66,7 +66,7 @@ public class GameHudScript : MonoBehaviour
         {
             PlayerPieceScript p = players[i];
             string text = p.playerName + (p.isHuman ? " (you)" : "") + "\n" +
-                "Tile " + p.tileIndex + " / " + lastTile;
+                "Tile " + p.tileIndex + " / " + lastTile + "   Coins " + p.coins;
 
             if (p.skipTurns > 0)
                 text += "  - skips a turn";

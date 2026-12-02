@@ -14,6 +14,8 @@ public class SoundEffectsScript : MonoBehaviour
     public AudioClip turnClip;
     public AudioClip winClip;
     public AudioClip loseClip;
+    public AudioClip teleportClip;
+    public AudioClip coinClip;
 
     void Awake()
     {
@@ -94,5 +96,15 @@ public class SoundEffectsScript : MonoBehaviour
     public void Lose()
     {
         Play(loseClip);
+    }
+
+    public void Teleport()
+    {
+        Play(teleportClip);
+    }
+
+    public void Coin()
+    {
+        Play(coinClip);
     }
 }

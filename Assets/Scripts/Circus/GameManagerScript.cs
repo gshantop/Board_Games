@@ -14,10 +14,8 @@ public class GameManagerScript : MonoBehaviour
     public TurnMarkerScript turnMarker;
     public ConfettiScript confetti;
     public CameraShakeScript cameraShake;
-
-    // Extra rules: a six gives one more throw, a player who stops on somebody's tile pushes them back
-    public bool sixGivesExtraRoll = true;
-    public int bumpSteps = 2;
+    // Coins on the board, the player who stops on the tile takes the coin
+    public CoinScript[] coins;
 
     // How long one hop from tile to tile takes at normal speed (Settings > Move speed changes it)
     public float stepDuration = 0.32f;
@@ -166,43 +164,32 @@ public class GameManagerScript : MonoBehaviour
             yield break;
         }
 
-        // Somebody already stands here - they are pushed back
-        yield return BumpOthers(player);
-
-        // A six gives one more throw (a bone trap still takes the next turn away)
-        if (sixGivesExtraRoll && rolledNumber == 6 && !extraTurn)
-        {
-            extraTurn = true;
-            hud.ShowMessage("SIX! Roll again", goodMessageColor);
-            Celebrate(player, 12);
-            yield return new WaitForSeconds(0.8f);
-        }
+        yield return CollectCoin(player);
 
         player.SetAnimation("idle");
         hud.RefreshPlayers();
         yield return new WaitForSeconds(0.3f);
     }
 
-    IEnumerator BumpOthers(PlayerPieceScript player)
+    // A coin on the tile where the player stopped goes to the player
+    IEnumerator CollectCoin(PlayerPieceScript player)
     {
-        // On the start tile everybody can stand together
-        if (bumpSteps <= 0 || player.tileIndex <= 0 || player.tileIndex >= board.LastIndex)
+        if (coins == null)
             yield break;
 
-        foreach (PlayerPieceScript other in players)
+        foreach (CoinScript coin in coins)
         {
-            if (other == player || other.tileIndex != player.tileIndex)
+            if (coin == null || coin.Collected || coin.tileIndex != player.tileIndex)
                 continue;
 
-            hud.ShowMessage(player.playerName + " bumps " + other.playerName + "! -" + bumpSteps, normalMessageColor);
-            PlayBad();
-            Shake(0.25f, 0.08f);
-            player.SetAnimation("attack");
-            other.SetAnimation("hurt");
-            yield return new WaitForSeconds(0.7f);
-
-            player.SetAnimation("idle");
-            yield return MovePlayer(other, -bumpSteps, false);
+            coin.Collect();
+            player.coins++;
+            if (sounds != null)
+                sounds.Coin();
+            Celebrate(player, 10);
+            hud.ShowMessage(player.playerName + " found a coin! +" + ScoreScript.CoinPoints, goodMessageColor);
+            hud.RefreshPlayers();
+            yield return new WaitForSeconds(0.8f);
         }
     }
 
@@ -278,6 +265,34 @@ public class GameManagerScript : MonoBehaviour
                 player.SetAnimation("hurt");
                 yield return new WaitForSeconds(0.9f);
                 break;
+
+            case TileType.Portal:
+                if (tile.portalTarget < 0 || tile.portalTarget > board.LastIndex)
+                    break;
+
+                // A portal forward is lucky, a portal back is not
+                bool forward = tile.portalTarget > tile.index;
+                if (forward)
+                {
+                    player.goodTiles++;
+                    hud.ShowMessage("Portal! Jump to tile " + tile.portalTarget, goodMessageColor);
+                }
+                else
+                {
+                    player.badTiles++;
+                    Shake(0.3f, 0.08f);
+                    hud.ShowMessage("Portal! Back to tile " + tile.portalTarget, badMessageColor);
+                }
+
+                if (sounds != null)
+                    sounds.Teleport();
+                Celebrate(player, 12);
+                yield return new WaitForSeconds(0.5f);
+                yield return player.TeleportTo(board.GetTile(tile.portalTarget), 0.3f);
+                Celebrate(player, 12);
+                hud.RefreshPlayers();
+                yield return new WaitForSeconds(0.4f);
+                break;
         }
 
         player.SetAnimation("idle");
@@ -342,7 +357,7 @@ public class GameManagerScript : MonoBehaviour
         hud.ShowMessage(winner.playerName + " wins!", humanWon ? goodMessageColor : badMessageColor);
 
         // The score is saved for the player who typed the name in the main menu
-        int score = ScoreScript.Calculate(human.tileIndex, humanWon, human.goodTiles, human.badTiles, GameTime);
+        int score = ScoreScript.Calculate(human.tileIndex, humanWon, human.goodTiles, human.badTiles, human.coins, GameTime);
 
         LeaderboardScript.Entry entry = new LeaderboardScript.Entry();
         entry.name = human.playerName;
@@ -352,6 +367,7 @@ public class GameManagerScript : MonoBehaviour
         entry.won = humanWon;
         entry.goodTiles = human.goodTiles;
         entry.badTiles = human.badTiles;
+        entry.coins = human.coins;
         int place = LeaderboardScript.AddResult(entry);
 
         yield return new WaitForSeconds(2.5f);
@@ -360,7 +376,7 @@ public class GameManagerScript : MonoBehaviour
             human.SetAnimation("idle");
 
         gameOver.Show(humanWon, winner.playerName,
-            ScoreScript.Explain(human.tileIndex, humanWon, human.goodTiles, human.badTiles, GameTime),
+            ScoreScript.Explain(human.tileIndex, humanWon, human.goodTiles, human.badTiles, human.coins, GameTime),
             score, place);
     }
 }

@@ -14,7 +14,7 @@ Ceļā ir labie laukumi, kas palīdz, un kaitīgie laukumi, kas traucē.
 | **MainMenu** | Sākuma ekrāns ar pogām START / SETTINGS / LEADERBOARD / EXIT, tēla izvēle (7 tēli), vārda ievade, spēlētāju skaita izvēle (2–4). Animēti mākoņi un konfektes, kratāms kauliņš. |
 | **Settings** | Iestatījumi (sk. zemāk). Atveras no galvenās izvēlnes vai no spēles pauzes loga. |
 | **Leaderboard** | Labākās izspēles: vieta, tēla portrets, vārds, spēles laiks un punkti. Atveras no galvenās izvēlnes, pauzes loga vai spēles beigu loga. |
-| **Circus** | Pati spēle: cirka arēna ūdenī – kvadrātveida trase no 28 laukumiem uz smilšu arēnas ar sarkanbaltu malu un stabiņiem stūros, 3D kauliņš ar fiziku arēnas vidū, 2D tēli 3D pasaulē (2.5D). |
+| **Circus** | Pati spēle: cirka arēna ūdenī – kvadrātveida trase no 36 laukumiem uz smilšu arēnas ar sarkanbaltu malu un stabiņiem stūros, portāli un monētas uz laukuma, 3D kauliņš ar fiziku uz pjedestāla arēnas vidū, 2D tēli 3D pasaulē (2.5D). |
 
 ## Spēles noteikumi
 
@@ -29,19 +29,20 @@ Ceļā ir labie laukumi, kas palīdz, un kaitīgie laukumi, kas traucē.
 | **AGAIN** | zils kristāls | labais: met kauliņu vēlreiz |
 | **-3 / -5** | lava | kaitīgais: tēls atkāpjas atpakaļ (Hurt animācija) |
 | **STOP** | kaulu lamatas | kaitīgais: nākamais gājiens tiek izlaists |
+| **TO N** | violets portāls ar virpuli | aizved uz otru pāra portālu: uz priekšu – labais, atpakaļ – kaitīgais (2 portālu pāri: 7 ↔ 16 un 21 ↔ 30) |
 | **START / FINISH** | zils / zelta | sākums un beigas |
 
-4. Ja uzmet **6**, met vēlreiz.
-5. Ja apstājies laukumā, kur jau stāv cits spēlētājs, tu viņu **pagrūd 2 laukumus atpakaļ**
-   (START laukumā drīkst stāvēt visi kopā).
-6. Uzvar tas, kurš pirmais sasniedz laukumu FINISH. Spēles beigās parādās logs ar rezultātu,
+4. Virs 5 laukumiem lidinās **monētas**. Kurš pirmais apstājas šādā laukumā, paņem monētu
+   (+10 punkti); spēlētāju sarakstā redzams katra savākto monētu skaits.
+5. Uzvar tas, kurš pirmais sasniedz laukumu FINISH. Spēles beigās parādās logs ar rezultātu,
    punktu aprēķinu un pogām PLAY AGAIN / LEADERBOARD / MAIN MENU.
 
 **Vadība:** pele (pogas, kauliņš), **Space** – mest kauliņu, **ESC** – pauze / atpakaļ.
 
-**Efekti:** konfeti (zvaigznes, sirdis, dimanti, monētas) uz labajiem laukumiem, uzmetot 6 un uzvarot;
-kameras trīcēšana uz kaitīgajiem laukumiem un pagrūžot; plīvojošs karodziņš pie FINISH; zvaigzne
-virs spēlētāja, kuram ir gājiens; laukumi iespiežas, kad uz tiem uzlec tēls.
+**Efekti:** konfeti (zvaigznes, sirdis, dimanti, monētas) uz labajiem laukumiem, portālos, paņemot
+monētu un uzvarot; kameras trīcēšana uz kaitīgajiem laukumiem; teleportējoties tēls saraujas un parādās
+otrā portālā; kauliņš tiek mests uz sarkanbalta pjedestāla arēnas vidū; plīvojošs karodziņš pie FINISH;
+zvaigzne virs spēlētāja, kuram ir gājiens; laukumi iespiežas, kad uz tiem uzlec tēls.
 
 ### Punktu aprēķins
 
@@ -50,8 +51,9 @@ Punkti tiek aprēķināti spēlētājam, kurš ievadīja vārdu (`ScoreScript.cs
 ```
 punkti = sasniegtais laukums × 3
        + 100, ja spēlētājs uzvarēja
-       + 15 par katru labo laukumu
-       − 10 par katru neveiksmīgo (kaitīgo) laukumu
+       + 15 par katru labo laukumu (arī portāls uz priekšu)
+       + 10 par katru savākto monētu
+       − 10 par katru neveiksmīgo (kaitīgo) laukumu (arī portāls atpakaļ)
        − 1 par katrām 5 spēles sekundēm
 ```
 

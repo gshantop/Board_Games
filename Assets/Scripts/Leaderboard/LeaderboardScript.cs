@@ -17,6 +17,7 @@ public class LeaderboardScript : MonoBehaviour
         public bool won;
         public int goodTiles;
         public int badTiles;
+        public int coins;
         public string date;
     }
 

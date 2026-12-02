@@ -9,7 +9,8 @@ public enum TileType
     Forward,    // good: the player runs forward
     ExtraTurn,  // good: the player throws the dice once more
     Back,       // bad: the player has to go back
-    SkipTurn    // bad: the player misses the next turn
+    SkipTurn,   // bad: the player misses the next turn
+    Portal      // takes the player to the other portal of the pair (forward or back)
 }
 
 public class TileScript : MonoBehaviour
@@ -17,6 +18,8 @@ public class TileScript : MonoBehaviour
     public TileType type = TileType.Normal;
     // How many tiles a Forward / Back tile moves the player
     public int steps = 0;
+    // Where a portal takes the player (index of the other portal)
+    public int portalTarget = -1;
     // Place of the tile on the path, BoardScript fills it in
     public int index;
 

@@ -13,6 +13,7 @@ public class PlayerPieceScript : MonoBehaviour
     // Numbers for the score
     public int goodTiles;
     public int badTiles;
+    public int coins;
     public int rolls;
 
     // The sprite pivot is in the middle of the picture, the feet are this far below it
@@ -81,6 +82,32 @@ public class PlayerPieceScript : MonoBehaviour
         float dx = cam.WorldToScreenPoint(target).x - cam.WorldToScreenPoint(transform.position).x;
         if (Mathf.Abs(dx) > 1f)
             spriteRenderer.flipX = dx < 0f;
+    }
+
+    // The character gets small, appears on the other portal and grows back
+    public IEnumerator TeleportTo(TileScript tile, float time)
+    {
+        Vector3 baseScale = transform.localScale;
+        // The place is calculated before the character gets small (the feet offset uses the scale)
+        Vector3 target = StandPosition(tile);
+
+        for (float t = 0f; t < 1f; t += Time.deltaTime / time)
+        {
+            transform.localScale = baseScale * (1f - t);
+            yield return null;
+        }
+
+        transform.position = target;
+        tileIndex = tile.index;
+        tile.Bounce();
+
+        for (float t = 0f; t < 1f; t += Time.deltaTime / time)
+        {
+            transform.localScale = baseScale * t;
+            yield return null;
+        }
+
+        transform.localScale = baseScale;
     }
 
     // One small hop to the next tile
