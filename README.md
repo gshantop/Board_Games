@@ -12,9 +12,16 @@ Ceļā ir labie laukumi, kas palīdz, un kaitīgie laukumi, kas traucē.
 | Aina | Saturs |
 |------|--------|
 | **MainMenu** | Sākuma ekrāns ar pogām START / SETTINGS / LEADERBOARD / EXIT, tēla izvēle (7 tēli), vārda ievade, spēlētāju skaita izvēle (2–4). Animēti mākoņi un konfektes, kratāms kauliņš. |
+<img width="1103" height="557" alt="image" src="https://github.com/user-attachments/assets/6599ba03-980d-43ba-813a-9b5a8351b5d9" />
+
 | **Settings** | Iestatījumi (sk. zemāk). Atveras no galvenās izvēlnes vai no spēles pauzes loga. |
+<img width="1070" height="557" alt="image" src="https://github.com/user-attachments/assets/c9b210c7-eef7-4a2e-baa6-17dee902a53e" />
+
 | **Leaderboard** | Labākās izspēles: vieta, tēla portrets, vārds, spēles laiks un punkti. Atveras no galvenās izvēlnes, pauzes loga vai spēles beigu loga. |
+<img width="1108" height="567" alt="image" src="https://github.com/user-attachments/assets/d8bcf67c-b284-47ba-b444-b399628e07ae" />
+
 | **Circus** | Pati spēle: cirka arēna ūdenī – kvadrātveida trase no 36 laukumiem uz smilšu arēnas ar sarkanbaltu malu un stabiņiem stūros, portāli un monētas uz laukuma, 3D kauliņš ar fiziku uz pjedestāla arēnas vidū, 2D tēli 3D pasaulē (2.5D). |
+<img width="1107" height="557" alt="image" src="https://github.com/user-attachments/assets/a9a27ab1-adc9-403e-908a-04df02de0fa2" />
 
 ## Spēles noteikumi
 
@@ -64,12 +71,17 @@ tabulā augstāk ir ātrākā spēle. Rezultāti tiek glabāti failā
 
 ## Pauze
 
+<img width="748" height="528" alt="image" src="https://github.com/user-attachments/assets/3decd939-9cf6-42a9-90ce-1f739b7e23cf" />
+
 Spēles laikā poga **PAUSE** vai taustiņš **ESC** aptur spēli (`Time.timeScale = 0`).
 Pauzes logā: **CONTINUE**, **SETTINGS**, **LEADERBOARD**, **RESTART**, **MAIN MENU**.
 Settings un Leaderboard tiek atvērti virs apturētās spēles (additive aina), ar BACK / ESC
 atgriežas pauzes logā, un spēle turpinās no tās pašas vietas.
 
 ## Iestatījumi
+
+<img width="1070" height="557" alt="image" src="https://github.com/user-attachments/assets/c9b210c7-eef7-4a2e-baa6-17dee902a53e" />
+
 
 | Iestatījums | Apraksts |
 |-------------|----------|
@@ -87,6 +99,14 @@ Visi iestatījumi tiek saglabāti `PlayerPrefs` un ielādēti, startējot spēli
 
 ## Tēli
 
+<img width="571" height="355" alt="image" src="https://github.com/user-attachments/assets/72534126-3db3-49a5-87a5-1807c40114ee" />
+<img width="524" height="341" alt="image" src="https://github.com/user-attachments/assets/7339d13a-24dd-43c2-a391-a5d02c86b065" />
+<img width="475" height="325" alt="image" src="https://github.com/user-attachments/assets/7467f460-66b6-41e3-a67d-9c3185019fa5" />
+<img width="464" height="334" alt="image" src="https://github.com/user-attachments/assets/08f4926c-c9a1-4791-87f2-c56ee923e96d" />
+<img width="465" height="328" alt="image" src="https://github.com/user-attachments/assets/0da0b3c5-369a-4d36-8001-2cc914d4976e" />
+<img width="518" height="332" alt="image" src="https://github.com/user-attachments/assets/fa6ca934-dd24-4cb0-b665-0376cf312711" />
+<img width="488" height="337" alt="image" src="https://github.com/user-attachments/assets/99e0d028-3983-4158-91b0-a6e520b5e60d" />
+
 7 tēli, katram Animator Controller ar vienādiem parametriem (`walk`, `run`, `attack`, `hurt`):
 
 | Tēls | Animācijas |
@@ -100,28 +120,6 @@ Attack – uz labā laukuma un uzvarot. Datora spēlētāji saņem citus tēlus 
 
 Peles klikšķi un uzbraukšana uz pogām, kauliņa kratīšana un atsitiens, soļi, labais / kaitīgais
 laukums, gājiena maiņa, uzvara / zaudējums, fona mūzika.
-
-## Projekta struktūra
-
-```
-Assets/
-  Scenes/       MainMenu, Settings, Leaderboard, Circus
-  Scripts/
-    Circus/     GameManagerScript (gājieni), BoardScript + TileScript (laukumi),
-                PlayerScript (tēlu izveide), PlayerPieceScript (kustība, animācijas),
-                DiceRollScript + RolledNumberScript (kauliņš), GameHudScript (HUD),
-                GameOverScript, PauseScript, ScoreScript, TurnMarkerScript,
-                CameraFitScript, TextureScrollScript, NameScript
-    Menu/       ChooseCharacterScript, FadeScript, SetActiveScript, DiceAnimationScript
-    Settings/   SettingsScript
-    Leaderboard/LeaderboardScript
-    (kopīgie)   SceneChangerScript, OverlaySceneScript, MusicScript, SoundEffectsScript,
-                CursorScript, SkyScript, CloudScript, JiggleScript, SaveLoadScript
-  Prefabs/      7 spēlētāju prefabi
-  Animation/    tēlu un UI animācijas
-  Materials/    ūdens, arēnas, malas un laukumu materiāli
-  Sprites/      tēli, portreti, UI, konfektes
-```
 
 ## Palaišana un būvēšana
 
