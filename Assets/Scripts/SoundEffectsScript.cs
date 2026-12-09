@@ -17,6 +17,15 @@ public class SoundEffectsScript : MonoBehaviour
     public AudioClip teleportClip;
     public AudioClip coinClip;
 
+    [Header("Chess sounds (Chess scene)")]
+    public AudioClip selectClip;
+    public AudioClip captureClip;
+    public AudioClip checkClip;
+    public AudioClip errorClip;
+    public AudioClip jumpClip;
+    public AudioClip freezeClip;
+    public AudioClip promoteClip;
+
     void Awake()
     {
         // The volume that was chosen in the Settings scene
@@ -106,5 +115,46 @@ public class SoundEffectsScript : MonoBehaviour
     public void Coin()
     {
         Play(coinClip);
+    }
+
+    // ---- Chess ----
+
+    // A character is picked up
+    public void Select()
+    {
+        Play(selectClip);
+    }
+
+    public void Capture()
+    {
+        Play(captureClip);
+    }
+
+    public void Check()
+    {
+        Play(checkClip);
+    }
+
+    // A click that can not be done (a frozen character, a wrong square)
+    public void Error()
+    {
+        Play(errorClip);
+    }
+
+    // A knight jump, a spring or a rook that jumps over the king
+    public void Jump()
+    {
+        Play(jumpClip);
+    }
+
+    public void Freeze()
+    {
+        Play(freezeClip);
+    }
+
+    // A pawn becomes a queen
+    public void Promote()
+    {
+        Play(promoteClip);
     }
 }

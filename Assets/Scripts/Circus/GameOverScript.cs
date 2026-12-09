@@ -18,14 +18,25 @@ public class GameOverScript : MonoBehaviour
             panel.SetActive(false);
     }
 
+    // Circus: the player who reaches the finish first wins
     public void Show(bool humanWon, string winnerName, string stats, int score, int place)
+    {
+        ShowResult(humanWon ? "YOU WIN!" : "GAME OVER",
+            humanWon ? winColor : loseColor,
+            humanWon ? "You reached the finish first!" : winnerName + " reached the finish first",
+            stats,
+            "SCORE: " + score + (place > 0 ? "   (#" + place + " in leaderboard)" : ""));
+    }
+
+    // Any game (the Chess scene uses it for a win, a loss or a draw)
+    public void ShowResult(string title, Color titleColor, string subtitle, string stats, string scoreLine)
     {
         panel.SetActive(true);
 
-        titleText.text = humanWon ? "YOU WIN!" : "GAME OVER";
-        titleText.color = humanWon ? winColor : loseColor;
-        winnerText.text = humanWon ? "You reached the finish first!" : winnerName + " reached the finish first";
+        titleText.text = title;
+        titleText.color = titleColor;
+        winnerText.text = subtitle;
         statsText.text = stats;
-        scoreText.text = "SCORE: " + score + (place > 0 ? "   (#" + place + " in leaderboard)" : "");
+        scoreText.text = scoreLine;
     }
 }

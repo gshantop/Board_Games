@@ -10,7 +10,9 @@ public class PauseScript : MonoBehaviour
     // The window with the buttons (hidden while Settings or Leaderboard is open)
     public GameObject pauseWindow;
     public SceneChangerScript sceneChanger;
+    // Only one of the two is set: the Circus game or the Chess game
     public GameManagerScript gameManager;
+    public ChessGameManagerScript chessManager;
 
     public static bool IsPaused { get; private set; }
 
@@ -41,13 +43,20 @@ public class PauseScript : MonoBehaviour
 
     public void Pause()
     {
-        if (IsPaused || (gameManager != null && gameManager.IsGameOver))
+        if (IsPaused || IsGameOver())
             return;
 
         IsPaused = true;
         Time.timeScale = 0f;
         pausePanel.SetActive(true);
         pauseWindow.SetActive(true);
+    }
+
+    bool IsGameOver()
+    {
+        if (gameManager != null && gameManager.IsGameOver)
+            return true;
+        return chessManager != null && chessManager.IsGameOver;
     }
 
     public void Continue()
@@ -96,7 +105,8 @@ public class PauseScript : MonoBehaviour
         if (overlayOpen)
             return;
 
-        sceneChanger.ChangeScene("Circus");
+        // The same game scene starts again (Circus or Chess)
+        sceneChanger.ChangeScene(gameObject.scene.name);
     }
 
     public void ToMainMenu()
