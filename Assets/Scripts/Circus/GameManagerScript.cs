@@ -37,6 +37,9 @@ public class GameManagerScript : MonoBehaviour
 
     void Start()
     {
+        // After a Circus game the leaderboard opens with the Circus results
+        PlayerPrefs.SetInt(LeaderboardScript.TabKey, (int)LeaderboardScript.Game.Circus);
+
         players = playerSpawner.SpawnPlayers(board);
         hud.Setup(players, board.LastIndex);
 
@@ -368,7 +371,7 @@ public class GameManagerScript : MonoBehaviour
         entry.goodTiles = human.goodTiles;
         entry.badTiles = human.badTiles;
         entry.coins = human.coins;
-        int place = LeaderboardScript.AddResult(entry);
+        int place = LeaderboardScript.AddResult(entry, LeaderboardScript.Game.Circus);
 
         yield return new WaitForSeconds(2.5f);
 
