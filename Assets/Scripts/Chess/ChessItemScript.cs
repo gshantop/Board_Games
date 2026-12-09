@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // A coin or a magic crystal that floats above a square of the chess board.
-// The character that finishes its move on the square picks it up.
+// The piece that finishes its move on the square picks it up.
 public class ChessItemScript : MonoBehaviour
 {
     public int square;

@@ -27936,41 +27936,15 @@ MonoBehaviour:
   - {fileID: 6064627284103522894, guid: 48e4b60c72b63fe34728fd8b1400ae21, type: 3}
   - {fileID: 1998373324807743136, guid: 5480cd8abf059b8ebcc4eeaffd30ffa2, type: 3}
   - {fileID: 5373325001588439718, guid: 4366ace32eaf849c4281b00b849379a6, type: 3}
-  pieceCharacters:
-  - 0
-  - 5
-  - 6
-  - 2
-  - 3
-  - 1
-  - 0
-  spareCharacters:
-  - 4
-  - 0
-  - 3
   characterScale: 1.6
-  whiteBadges:
-  - {fileID: 0}
-  - {fileID: 21300000, guid: 7ac0459dc3bb4043f07fe92fada1b25d, type: 3}
-  - {fileID: 21300000, guid: 932c4f348953ceed0e9d1f6df1bac9ae, type: 3}
-  - {fileID: 21300000, guid: 3d22f41d0546d794632fe8183f933b39, type: 3}
-  - {fileID: 21300000, guid: 4efdf5643abb6b03da2880812832366e, type: 3}
-  - {fileID: 21300000, guid: 8454a7aed098b63d41ec45d482e57675, type: 3}
-  - {fileID: 21300000, guid: d276f742f16d387e701efa92f8790e3a, type: 3}
-  blackBadges:
-  - {fileID: 0}
-  - {fileID: 21300000, guid: 2c3a849b7cdbac5efba9aa95f33ab657, type: 3}
-  - {fileID: 21300000, guid: be4ca0bcd915beca4ba07835c9870a44, type: 3}
-  - {fileID: 21300000, guid: 6c7dad7405e680c65776a97fb805c8e8, type: 3}
-  - {fileID: 21300000, guid: d9eeab8fd92405508ecec129cf638719, type: 3}
-  - {fileID: 21300000, guid: 785637d86b403ef3960b5e06899a7e08, type: 3}
-  - {fileID: 21300000, guid: 0715340dff616b3a86c00668db4499e5, type: 3}
-  pieceBaseMaterial: {fileID: 2100000, guid: 3169230aed8a19d24855e477d5865301, type: 2}
+  kingBadge: {fileID: 21300000, guid: d276f742f16d387e701efa92f8790e3a, type: 3}
   spriteMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  modelScale: 0.85
+  pieceBaseMaterial: {fileID: 2100000, guid: 3169230aed8a19d24855e477d5865301, type: 2}
   whiteBaseColor: {r: 0.96, g: 0.93, b: 0.84, a: 1}
   blackBaseColor: {r: 0.22, g: 0.18, b: 0.25, a: 1}
   whiteTint: {r: 1, g: 1, b: 1, a: 1}
-  blackTint: {r: 0.8, g: 0.72, b: 0.9, a: 1}
+  labelFont: {fileID: 11400000, guid: 9fbfb72e1d783414c8bdef3692f20380, type: 2}
   whiteGraveyard: {x: -5.2, y: 0, z: -3.3}
   blackGraveyard: {x: 5.2, y: 0, z: 3.3}
   graveyardSpacing: 0.9

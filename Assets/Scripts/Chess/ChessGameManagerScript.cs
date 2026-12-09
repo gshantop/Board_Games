@@ -1,9 +1,10 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
-// Runs the chess game: creates the characters, takes the clicks of the players,
+// Runs the chess game: creates the pieces, takes the clicks of the players,
 // lets the computer play, shows every move with animations and ends the game.
 // The rules themselves are in ChessGame and ChessBoardState (they do not use Unity),
 // this script only shows what the rules decided.
@@ -18,30 +19,29 @@ public class ChessGameManagerScript : MonoBehaviour
     public TurnMarkerScript turnMarker;
     public ConfettiScript confetti;
     public CameraShakeScript cameraShake;
-    // The characters are created inside this object
+    // The pieces are created inside this object
     public Transform piecesParent;
 
-    [Header("Characters")]
+    [Header("Pieces")]
     // The same 7 characters as in the main menu:
     // 0 EvilMan, 1 FallenAngel1, 2 FallenAngel2, 3 Golem, 4 Orc, 5 Warrior1, 6 Warrior2
+    // The character chosen in the menu is the white king, all other pieces are simple 3D pieces
     public GameObject[] characterPrefabs;
-    // Which character plays which piece. The index is ChessPieceType:
-    // 0 none, 1 pawn, 2 knight, 3 bishop, 4 rook, 5 queen, 6 king (the king is chosen in the menu)
-    public int[] pieceCharacters = { 0, 5, 6, 2, 3, 1, 0 };
-    // Used instead when a piece would look the same as one of the kings
-    public int[] spareCharacters = { 4, 0, 3 };
     public float characterScale = 1.6f;
-    // The badges above the heads, the index is ChessPieceType (0 is not used)
-    public Sprite[] whiteBadges;
-    public Sprite[] blackBadges;
-    public Material pieceBaseMaterial;
+    // The crown above the head of the white king
+    public Sprite kingBadge;
     public Material spriteMaterial;
+    // Size of the simple 3D pieces (1 = the sizes in ChessPieceModels)
+    public float modelScale = 0.85f;
+    // The material of the 3D pieces and of the round base under the king
+    public Material pieceBaseMaterial;
     public Color whiteBaseColor = new Color(0.96f, 0.93f, 0.84f);
     public Color blackBaseColor = new Color(0.22f, 0.18f, 0.25f);
     public Color whiteTint = Color.white;
-    public Color blackTint = new Color(0.8f, 0.72f, 0.9f);
+    // The font of the "ICE 2" label above a frozen piece
+    public TMP_FontAsset labelFont;
 
-    [Header("Captured characters stand at the sides of the board")]
+    [Header("Captured pieces stand at the sides of the board")]
     public Vector3 whiteGraveyard = new Vector3(-5.2f, 0f, -3.3f);
     public Vector3 blackGraveyard = new Vector3(5.2f, 0f, 3.3f);
     public float graveyardSpacing = 0.9f;
@@ -61,12 +61,12 @@ public class ChessGameManagerScript : MonoBehaviour
 
     ChessGame game;
     ChessBot bot;
-    // Every character by the id of its piece (the rules give every piece its own id)
+    // Every piece by its id (the rules give every piece its own id)
     readonly Dictionary<int, ChessPieceScript> pieces = new Dictionary<int, ChessPieceScript>();
     readonly bool[] isHuman = new bool[2];
     readonly string[] playerNames = new string[2];
-    readonly int[] kingCharacters = new int[2];
-    readonly int[] typeCharacters = new int[7];
+    // The character pictures of the players in the leaderboard
+    readonly int[] playerCharacters = new int[2];
     readonly int[] graveyardCount = new int[2];
     int moveNumber;
     bool lastMoveExtra;
@@ -103,9 +103,8 @@ public class ChessGameManagerScript : MonoBehaviour
         playerNames[1] = twoPlayers ? "Player 2" : RandomBotName(humanName);
 
         // The character chosen in the main menu is the white king
-        kingCharacters[0] = Mathf.Clamp(PlayerPrefs.GetInt("SelectedCharacter", 0), 0, characterPrefabs.Length - 1);
-        kingCharacters[1] = OtherKing(kingCharacters[0]);
-        ChooseCharacters();
+        playerCharacters[0] = Mathf.Clamp(PlayerPrefs.GetInt("SelectedCharacter", 0), 0, characterPrefabs.Length - 1);
+        playerCharacters[1] = OtherCharacter(playerCharacters[0]);
 
         game = ChessGame.CreateStandard();
         bot = new ChessBot(botDepth, Random.Range(0, 100000));
@@ -120,59 +119,18 @@ public class ChessGameManagerScript : MonoBehaviour
         StartCoroutine(GameLoop());
     }
 
-    // The black king must be another character than the white king
-    int OtherKing(int whiteKing)
+    // The second player (or the computer) gets another character picture in the leaderboard
+    int OtherCharacter(int firstCharacter)
     {
         foreach (int character in new int[] { 0, 4, 3 })
-            if (character != whiteKing && character < characterPrefabs.Length)
+            if (character != firstCharacter && character < characterPrefabs.Length)
                 return character;
-        return (whiteKing + 1) % characterPrefabs.Length;
+        return (firstCharacter + 1) % characterPrefabs.Length;
     }
 
-    // Which character plays which piece. A piece must not look like a king.
-    void ChooseCharacters()
+    Color SideColor(ChessSide side)
     {
-        for (int type = 0; type < typeCharacters.Length; type++)
-        {
-            int character = type < pieceCharacters.Length ? pieceCharacters[type] : 0;
-
-            if (character == kingCharacters[0] || character == kingCharacters[1])
-            {
-                foreach (int spare in spareCharacters)
-                {
-                    if (spare != kingCharacters[0] && spare != kingCharacters[1] && !UsedByPieces(spare))
-                    {
-                        character = spare;
-                        break;
-                    }
-                }
-            }
-
-            typeCharacters[type] = Mathf.Clamp(character, 0, characterPrefabs.Length - 1);
-        }
-    }
-
-    // Is the character already used by pawns, knights, bishops, rooks or queens?
-    bool UsedByPieces(int character)
-    {
-        for (int type = (int)ChessPieceType.Pawn; type <= (int)ChessPieceType.Queen && type < pieceCharacters.Length; type++)
-            if (pieceCharacters[type] == character)
-                return true;
-        return false;
-    }
-
-    int CharacterFor(ChessPieceType type, ChessSide side)
-    {
-        if (type == ChessPieceType.King)
-            return kingCharacters[(int)side];
-        return typeCharacters[(int)type];
-    }
-
-    Sprite BadgeFor(ChessPieceType type, ChessSide side)
-    {
-        Sprite[] badges = side == ChessSide.White ? whiteBadges : blackBadges;
-        int index = (int)type;
-        return badges != null && index < badges.Length ? badges[index] : null;
+        return side == ChessSide.White ? whiteBaseColor : blackBaseColor;
     }
 
     // The computer gets a name from the same list as the computer players of the Circus
@@ -208,11 +166,18 @@ public class ChessGameManagerScript : MonoBehaviour
         ChessPieceScript piece = go.AddComponent<ChessPieceScript>();
         piece.Setup(id, type, side, square);
 
-        int character = CharacterFor(type, side);
-        piece.SetCharacter(characterPrefabs[character], character, characterScale,
-            side == ChessSide.White ? whiteTint : blackTint);
-        piece.SetBadge(BadgeFor(type, side), spriteMaterial);
-        piece.CreateBase(pieceBaseMaterial, side == ChessSide.White ? whiteBaseColor : blackBaseColor);
+        if (type == ChessPieceType.King && side == ChessSide.White)
+        {
+            // The character chosen in the main menu is the white king
+            piece.SetCharacter(characterPrefabs[playerCharacters[0]], characterScale, whiteTint);
+            piece.SetBadge(kingBadge, spriteMaterial);
+            piece.CreateBase(pieceBaseMaterial, whiteBaseColor);
+        }
+        else
+        {
+            // All other pieces are simple 3D chess pieces
+            piece.SetModel(pieceBaseMaterial, SideColor(side), modelScale * board.squareSize, labelFont);
+        }
 
         pieces[id] = piece;
         return piece;
@@ -248,7 +213,7 @@ public class ChessGameManagerScript : MonoBehaviour
         yield return FinishGame();
     }
 
-    // At the start the characters jump one after another, row after row, like a wave
+    // At the start the pieces jump one after another, row after row, like a wave
     IEnumerator StartWave()
     {
         foreach (ChessPieceScript piece in pieces.Values)
@@ -280,7 +245,7 @@ public class ChessGameManagerScript : MonoBehaviour
         else if (LastMoveWasExtra(side))
             turnHint = "Magic crystal: you move once more!";
         else
-            turnHint = "Click one of your characters, then a square";
+            turnHint = "Click one of your pieces, then a square";
 
         hud.ShowTurn(turn, turnHint);
 
@@ -324,7 +289,7 @@ public class ChessGameManagerScript : MonoBehaviour
             legal = game.LegalMoves[0];
         }
 
-        // Shows which character the computer is going to move
+        // Shows which piece the computer is going to move
         ChessPieceScript piece = PieceAt(legal.from);
         board.ShowSelected(legal.from);
         if (piece != null)
@@ -347,7 +312,7 @@ public class ChessGameManagerScript : MonoBehaviour
         moveNumber++;
         hud.AddMove(moveNumber, result.side, result.notation);
 
-        // The old highlights go away while the characters move
+        // The old highlights go away while the pieces move
         board.ShowLastMove(-1, -1);
         board.ShowCheck(-1);
 
@@ -359,7 +324,7 @@ public class ChessGameManagerScript : MonoBehaviour
         board.ShowLastMove(result.from, result.finalSquare);
         UpdateFrozenPieces();
         RefreshHud();
-        CheckCharacters();
+        CheckPieces();
     }
 
     // ------------------------------------------------------------------ animations of a move
@@ -390,7 +355,7 @@ public class ChessGameManagerScript : MonoBehaviour
         }
         else
         {
-            yield return MoveCharacter(piece, r.pieceType, target);
+            yield return MovePiece(piece, r.pieceType, target);
             board.Bounce(r.to);
         }
 
@@ -407,9 +372,7 @@ public class ChessGameManagerScript : MonoBehaviour
             if (sounds != null)
                 sounds.Promote();
             Celebrate(piece, 24);
-            int character = typeCharacters[(int)ChessPieceType.Queen];
-            yield return piece.PromoteTo(characterPrefabs[character], character, characterScale,
-                BadgeFor(ChessPieceType.Queen, piece.side));
+            yield return piece.PromoteTo();
             yield return new WaitForSeconds(0.4f);
         }
 
@@ -430,8 +393,8 @@ public class ChessGameManagerScript : MonoBehaviour
         }
     }
 
-    // A knight jumps over the other characters, the others walk (or run if the way is long)
-    IEnumerator MoveCharacter(ChessPieceScript piece, ChessPieceType type, Vector3 target)
+    // A knight jumps over the other pieces, the others walk (or run if the way is long)
+    IEnumerator MovePiece(ChessPieceScript piece, ChessPieceType type, Vector3 target)
     {
         float distance = Vector3.Distance(piece.transform.position, target) / board.squareSize;
 
@@ -462,7 +425,7 @@ public class ChessGameManagerScript : MonoBehaviour
         Vector3 direction = victimPosition - piece.transform.position;
         direction.y = 0f;
         Vector3 approach = victimPosition - direction.normalized * 0.55f * board.squareSize;
-        yield return MoveCharacter(piece, r.pieceType, approach);
+        yield return MovePiece(piece, r.pieceType, approach);
 
         StartCoroutine(piece.Attack(victimPosition, 0.6f));
         yield return new WaitForSeconds(0.25f);
@@ -483,7 +446,7 @@ public class ChessGameManagerScript : MonoBehaviour
         board.Bounce(r.to);
     }
 
-    // What a magic square does with the character
+    // What a magic square does with the piece
     IEnumerator AnimateField(ChessMoveResult r, ChessPieceScript piece)
     {
         Vector3 final = board.SquareTop(r.finalSquare);
@@ -598,7 +561,7 @@ public class ChessGameManagerScript : MonoBehaviour
         yield return new WaitForSeconds(0.5f);
     }
 
-    // A frozen character shows how many turns it still has to wait, the ice breaks after that
+    // A frozen piece shows how many turns it still has to wait, the ice breaks after that
     void UpdateFrozenPieces()
     {
         ChessBoardState state = game.Board;
@@ -621,8 +584,8 @@ public class ChessGameManagerScript : MonoBehaviour
         }
     }
 
-    // The characters must stand where the rules say (only a check for mistakes in the code)
-    void CheckCharacters()
+    // The pieces must stand where the rules say (only a check for mistakes in the code)
+    void CheckPieces()
     {
         foreach (KeyValuePair<int, ChessPieceScript> pair in pieces)
         {
@@ -674,8 +637,8 @@ public class ChessGameManagerScript : MonoBehaviour
         Ray ray = cam.ScreenPointToRay(Input.mousePosition);
         int ground = board.SquareUnderRay(ray);
 
-        // The bodies of the characters can cover the square behind them,
-        // so a square where the selected character can go is chosen first
+        // The bodies of the pieces can cover the square behind them,
+        // so a square where the selected piece can go is chosen first
         if (selectedSquare >= 0 && IsTarget(ground))
             return ground;
 
@@ -717,7 +680,7 @@ public class ChessGameManagerScript : MonoBehaviour
 
     void ClickSquare(int square)
     {
-        // A square where the selected character can go: that is the move
+        // A square where the selected piece can go: that is the move
         if (selectedSquare >= 0)
         {
             foreach (ChessMove move in selectedMoves)
@@ -735,7 +698,7 @@ public class ChessGameManagerScript : MonoBehaviour
 
         ChessBoardState state = game.Board;
 
-        // One of the own characters: it is selected
+        // One of the own pieces: it is selected
         if (square >= 0 && !state.IsEmpty(square) && state.colors[square] == game.SideToMove)
         {
             if (square == selectedSquare)
@@ -757,7 +720,7 @@ public class ChessGameManagerScript : MonoBehaviour
             if (moves.Count == 0)
             {
                 ClearSelection();
-                hud.ShowMessage(state.InCheck(game.SideToMove) ? "Save your king first!" : "This character can not move now",
+                hud.ShowMessage(state.InCheck(game.SideToMove) ? "Save your king first!" : "This piece can not move now",
                     badMessageColor);
                 if (sounds != null)
                     sounds.Error();
@@ -877,7 +840,7 @@ public class ChessGameManagerScript : MonoBehaviour
         hoverPiece = null;
     }
 
-    // A text about the square under the mouse: a frozen character, a magic square or an item
+    // A text about the square under the mouse: a frozen piece, a magic square or an item
     string SquareInfo(int square)
     {
         if (square < 0)
@@ -969,7 +932,7 @@ public class ChessGameManagerScript : MonoBehaviour
             entry.name = playerNames[i];
             entry.score = scores[i];
             entry.seconds = GameTime;
-            entry.character = kingCharacters[i];
+            entry.character = playerCharacters[i];
             entry.won = results[i] == ChessScoreScript.Result.Win;
             entry.goodTiles = stats.goodFields;
             entry.badTiles = stats.badFields;
@@ -1055,7 +1018,7 @@ public class ChessGameManagerScript : MonoBehaviour
         return PieceAt(game.Board.FindKing(side));
     }
 
-    // White captured characters stand on the left side of the board, black ones on the right side
+    // White captured pieces stand on the left side of the board, black ones on the right side
     Vector3 NextGraveyardSpot(ChessSide side)
     {
         int index = graveyardCount[(int)side]++;

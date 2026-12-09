@@ -2,7 +2,7 @@ using UnityEngine;
 
 // One square of the chess board (a flat cube). It knows its number
 // (0 = a1, 1 = b1 ... 7 = h1, 8 = a2 ... 63 = h8), changes its color when it is
-// highlighted and shows a small marker where the selected character can go.
+// highlighted and shows a small marker where the selected piece can go.
 public class ChessSquareScript : MonoBehaviour
 {
     public int index;
@@ -117,7 +117,7 @@ public class ChessSquareScript : MonoBehaviour
         rend.material.color = color;
     }
 
-    // The square sinks a little bit when a character lands on it
+    // The square sinks a little bit when a piece lands on it
     public void Bounce()
     {
         bounceTimer = 0f;

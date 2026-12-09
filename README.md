@@ -8,7 +8,7 @@ Spēlētājs izvēlas vienu no 7 animētiem tēliem, ievada vārdu un pēc tam i
 
 - **Cirks** – sacensība ar datora spēlētājiem: pirmais, kurš aizlec līdz laukumam **FINISH**, uzvar.
   Ceļā ir labie laukumi, kas palīdz, un kaitīgie laukumi, kas traucē.
-- **Šahs** – šahs pēc visiem noteikumiem, kurā figūras ir animētie tēli, un izvēlētais tēls ir baltais karalis.
+- **Šahs** – šahs pēc visiem noteikumiem: izvēlētais tēls ir baltais karalis, visas pārējās figūras ir vienkāršas 3D šaha figūras.
   Uz galdiņa ir maģiskie laukumi, kas spēli paātrina (atspere, kristāls) vai palēnina (lava, ledus).
 
 Šaha aina, spēles izvēles izvēlne un atsevišķās sasniegumu tabulas ir izstrādātas zarā **`chess`**.
@@ -29,7 +29,7 @@ Spēlētājs izvēlas vienu no 7 animētiem tēliem, ievada vārdu un pēc tam i
 | **Circus** | Pati spēle: cirka arēna ūdenī – kvadrātveida trase no 36 laukumiem uz smilšu arēnas ar sarkanbaltu malu un stabiņiem stūros, portāli un monētas uz laukuma, 3D kauliņš ar fiziku uz pjedestāla arēnas vidū, 2D tēli 3D pasaulē (2.5D). |
 <img width="1107" height="557" alt="image" src="https://github.com/user-attachments/assets/a9a27ab1-adc9-403e-908a-04df02de0fa2" />
 
-| **Chess** | Šaha spēle uz tās pašas cirka arēnas ūdenī: 8×8 galdiņš no gaiša un tumša marmora laukumiem ar koka rāmi, burtiem a–h, cipariem 1–8 un stabiņiem stūros; figūras ir 2D tēli 3D pasaulē (2.5D) ar nozīmīti virs galvas; maģiskie laukumi ar kustīgām ikonām, monētas un kristāli; ekrāna malās spēlētāji, maģisko laukumu leģenda un pēdējie gājieni. |
+| **Chess** | Šaha spēle uz tās pašas cirka arēnas ūdenī: 8×8 galdiņš no gaiša un tumša marmora laukumiem ar koka rāmi, burtiem a–h, cipariem 1–8 un stabiņiem stūros; baltais karalis ir izvēlētais 2D tēls 3D pasaulē (2.5D) ar kroni virs galvas, pārējās figūras ir vienkāršas 3D šaha figūras; maģiskie laukumi ar kustīgām ikonām, monētas un kristāli; ekrāna malās spēlētāji, maģisko laukumu leģenda un pēdējie gājieni. |
 
 ## Spēles izvēle
 
@@ -107,65 +107,70 @@ pieliktu matu. Gājiens nav atļauts, ja pēc tā (kopā ar maģiskā laukuma ef
 - **2 spēlētāji** – abi spēlē pie viena datora pēc kārtas: baltos – spēlētājs ar ievadīto vārdu, melnos – "Player 2".
   Sasniegumu tabulā tiek ierakstīti abu spēlētāju rezultāti.
 
-### Figūras – tēli
+### Figūras
 
-| Figūra | Tēls |
-|--------|------|
-| Baltais karalis | tēls, kuru izvēlējies galvenajā izvēlnē |
-| Melnais karalis | cits tēls (EvilMan, Orc vai Golem) |
-| Dāma | FallenAngel1 |
-| Tornis | Golem |
-| Laidnis | FallenAngel2 |
-| Zirdziņš | Warrior2 |
-| Bandinieks | Warrior1 |
+| Figūra | Izskats |
+|--------|---------|
+| Baltais karalis | tēls, kuru izvēlējies galvenajā izvēlnē: animēts 2D tēls uz apaļas pamatnes ar kroni virs galvas |
+| Visas pārējās figūras (arī melnais karalis) | vienkāršas 3D šaha figūras – baltas vai tumšas |
 
-Ja kāds no šiem tēliem jau ir karalis, figūra saņem citu tēlu, lai karaļus vienmēr var atšķirt.
-Virs galvas katram tēlam ir apaļa nozīmīte ar figūras zīmi. Melnie tēli ir violetā nokrāsā un stāv
-uz tumša pamata, baltie – uz gaiša. Nosistie tēli stāv galdiņa malās.
+3D figūras ir saliktas no Unity pamatformām (cilindri, lodes, kubi, kapsulas) skriptā `ChessPieceModels.cs`:
+
+| Figūra | Kā to atpazīt |
+|--------|---------------|
+| Bandinieks | apaļa galva uz šauras kājas |
+| Zirdziņš | zirga galva ar krēpēm un ausīm, skatās uz sāniem |
+| Laidnis | smaila galva ar mazu bumbiņu augšā |
+| Tornis | plats tornis ar 4 zobiem augšā |
+| Dāma | kronis no mazām bumbiņām |
+| Karalis | augstākā figūra ar krustu augšā |
+
+Visām figūrām ir vienāda apaļa pamatne. Nosistās figūras aizlido uz galdiņa malām un tur stāv mazākas un pelēkas.
 
 ### Vadība
 
-- **Klikšķis uz sava tēla** – tēls tiek izvēlēts un lēkā uz vietas: zaļi punkti rāda laukumus, kur tas var iet,
+- **Klikšķis uz savas figūras** – figūra tiek izvēlēta, iekrāsojas dzeltena un lēkā uz vietas: zaļi punkti rāda laukumus, kur tas var iet,
   sarkani apļi – pretinieka figūras, kuras var nosist.
-- **Klikšķis uz atzīmētā laukuma** – gājiens. Klikšķis uz cita sava tēla izvēlas to.
+- **Klikšķis uz atzīmētā laukuma** – gājiens. Klikšķis uz citas savas figūras izvēlas to.
 - **Labā peles poga** – atceļ izvēli. **ESC** vai **PAUSE** – pauze.
-- **Kursors** mainās virs tēla, ar kuru var iet, virs laukuma, kur var iet, un virs figūras, kuru var nosist.
-  Uzbraucot uz maģiskā laukuma vai sasaluša tēla, augšā parādās paskaidrojums.
+- **Kursors** mainās virs figūras, ar kuru var iet, virs laukuma, kur var iet, un virs figūras, kuru var nosist.
+  Uzbraucot uz maģiskā laukuma vai sasalušas figūras, augšā parādās paskaidrojums.
 - Pēdējā gājiena laukumi ir iekrāsoti, karalis šahā mirgo sarkans, zvaigzne virs karaļa rāda, kuram ir gājiens.
 
 ### Animācijas
 
-| Notikums | Animācija |
-|----------|-----------|
-| gājiens par 1–2 laukumiem | Walk |
-| garāks gājiens (3 un vairāk laukumu) | Run |
-| zirdziņš | lēciens pa loku pāri citām figūrām |
-| sitiens | uzbrucējs pieskrien un uzbrūk (Attack), nosistais tēls nosarkst (Hurt), apgriežas gaisā un aizlido uz galdiņa malu; konfeti, kamera nodreb |
-| rokāde | karalis aiziet, tornis pārlec pāri karalim |
-| bandinieka pārvēršanās | tēls sagriežas un kļūst par dāmas tēlu |
-| atspere | tēls aizlec uz priekšu |
-| lava | tēlu atgrūž atpakaļ (Hurt), kamera nodreb |
-| portāls | tēls saraujas un parādās otrā portālā |
-| ledus | tēls kļūst zils un sastingst (animācija apstājas), virs galvas "ICE 2", "ICE 1" |
-| spēles beigas | uzvarētāji uzbrūk (Attack), zaudētāji – Hurt, konfeti |
+| Notikums | Baltais karalis (tēls) | 3D figūras |
+|----------|------------------------|------------|
+| gājiens par 1–2 laukumiem | Walk | pagriežas uz gājiena pusi un iet ar maziem lēcieniem |
+| garāks gājiens (3 un vairāk laukumu) | Run | ātrāki lēcieni, figūra noliecas uz priekšu |
+| zirdziņš | – | lēciens pa loku pāri citām figūrām, gaisā figūra izstiepjas |
+| sitiens | Attack | uzbrucējs pieiet klāt un šūpojas uz priekšu; nosistā figūra nosarkst, griežas gaisā un aizlido uz galdiņa malu; konfeti, kamera nodreb |
+| šahs | karalis – Hurt | melnais karalis nosarkst, noliecas atpakaļ un trīc |
+| rokāde | karalis aiziet (Walk) | tornis pārlec pāri karalim |
+| bandinieka pārvēršanās | – | figūra griežas, kļūst plāna un pārvēršas par dāmu |
+| atspere | lēciens uz priekšu | lēciens uz priekšu |
+| lava | Hurt, atgrūž atpakaļ | nosarkst, noliecas atpakaļ un ar lēcieniem slīd atpakaļ; kamera nodreb |
+| portāls | saraujas, griežas un parādās otrā portālā | saraujas, griežas un parādās otrā portālā |
+| ledus | – (karalis nesasalst) | figūra kļūst gaiši zila, virs tās "ICE 2", "ICE 1" |
+| spēles beigas | uzvara – Attack, zaudējums – Hurt | uzvarētāji šūpojas uz priekšu, zaudētāji noliecas atpakaļ; konfeti |
 
-Galdiņa laukumi iespiežas, kad uz tiem nolec tēls, maģisko laukumu ikonas kustas (atspere lēkā, portāls griežas,
+Galdiņa laukumi iespiežas, kad uz tiem nolec figūra, maģisko laukumu ikonas kustas (atspere lēkā, portāls griežas,
 lava pulsē, ledus mirgo), monētas griežas, kristāli mirdz un, kad tos paņem, aizlido.
 
 ### Maģiskie laukumi – paātrina vai palēnina spēli
 
 | Laukums | Kur | Efekts |
 |---------|-----|--------|
-| **Atspere** (zāle) | c4, f5 | labais: tēls uzreiz aizlec 2 laukumus uz priekšu (pāri figūrām); ja tur ir aizņemts – 1 laukumu, ja arī tur – paliek |
-| **Lava** | f4, c5 | kaitīgais: tēlu atgrūž līdz 2 laukumiem atpakaļ (līdz pirmajam aizņemtajam laukumam); bandinieku neatgrūž uz pirmo rindu |
-| **Portāls** (violets) | a4 ↔ h5 | tēls pārceļas uz otru portālu, ja tas ir brīvs; uz priekšu – labais, atpakaļ – kaitīgais |
-| **Ledus** | d3, e6 | kaitīgais: tēls sasalst un nevar iet 2 sava spēlētāja gājienus (bet joprojām apdraud laukumus un var pieteikt šahu); karalis nesasalst |
+| **Atspere** (zāle) | c4, f5 | labais: figūra uzreiz aizlec 2 laukumus uz priekšu (pāri figūrām); ja tur ir aizņemts – 1 laukumu, ja arī tur – paliek |
+| **Lava** | f4, c5 | kaitīgais: figūru atgrūž līdz 2 laukumiem atpakaļ (līdz pirmajam aizņemtajam laukumam); bandinieku neatgrūž uz pirmo rindu |
+| **Portāls** (violets) | a4 ↔ h5 | figūra pārceļas uz otru portālu, ja tas ir brīvs; uz priekšu – labais, atpakaļ – kaitīgais |
+| **Ledus** | d3, e6 | kaitīgais: figūra sasalst un nevar iet 2 sava spēlētāja gājienus (bet joprojām apdraud laukumus un var pieteikt šahu); karalis nesasalst |
 | **Kristāls** | g4, b5 | labais: spēlētājs uzreiz izdara vēl vienu gājienu (ja gājiens nepieteica šahu) |
 | **Monēta** | e4, d5, b3, g6 | +10 punkti tam, kurš to paņem |
 
-Maģiskais laukums darbojas tam tēlam, kurš beidz gājienu uz tā (rokādē laukumi nedarbojas), un tikai vienu reizi
-gājienā: ja atspere aizsūta tēlu uz lavu, lava vairs nedarbojas. Bandinieks, kuru atspere aizsūta uz pēdējo rindu,
-kļūst par dāmu. Kristāls vai monēta pazūd, kad tēls apstājas uz tā laukuma. Laukumi izvietoti simetriski,
+Maģiskais laukums darbojas tai figūrai, kura beidz gājienu uz tā (rokādē laukumi nedarbojas), un tikai vienu reizi
+gājienā: ja atspere aizsūta figūru uz lavu, lava vairs nedarbojas. Bandinieks, kuru atspere aizsūta uz pēdējo rindu,
+kļūst par dāmu. Kristāls vai monēta pazūd, kad figūra apstājas uz tā laukuma. Laukumi izvietoti simetriski,
 tāpēc abiem spēlētājiem ir vienādas iespējas.
 
 ### Punktu aprēķins (Šahs)
@@ -214,7 +219,7 @@ atgriežas pauzes logā, un spēle turpinās no tās pašas vietas.
 | QUALITY | grafikas kvalitātes līmenis (Low / Medium / High) |
 | TEXTURES | tekstūru kvalitāte: FULL / HALF / QUARTER / EIGHTH |
 | SKY | debesu izvēle (izmantotas arī spēlē) |
-| MOVE SPEED | *paša izvēlēta funkcija:* cik ātri tēli pārvietojas pa laukumiem (0.5x–2x), arī šahā |
+| MOVE SPEED | *paša izvēlēta funkcija:* cik ātri tēli un šaha figūras pārvietojas pa laukumiem (0.5x–2x) |
 
 Visi iestatījumi tiek saglabāti `PlayerPrefs` un ielādēti, startējot spēli.
 
@@ -236,14 +241,14 @@ Visi iestatījumi tiek saglabāti `PlayerPrefs` un ielādēti, startējot spēli
 
 Cirkā: Walk – pārvietojoties, Run – uz āboliņa laukuma, Hurt – uz kaitīgā laukuma,
 Attack – uz labā laukuma un uzvarot. Datora spēlētāji saņem citus tēlus nekā cilvēks.
-Šahā: Walk / Run – gājieni, Attack – sitiens un uzvara, Hurt – nosistais tēls, lava un zaudējums.
+Šahā tās izmanto baltais karalis (izvēlētais tēls): Walk / Run – gājieni, Attack – sitiens un uzvara, Hurt – šahs, lava un zaudējums.
 Lēcieni, atgrūšana, teleportācija, sasalšana un krišana ir veidota ar kodu (`ChessPieceScript.cs`).
 
 ## Skaņas
 
 Peles klikšķi un uzbraukšana uz pogām, kauliņa kratīšana un atsitiens, soļi, labais / kaitīgais
 laukums, gājiena maiņa, uzvara / zaudējums, fona mūzika.
-Šahā arī: tēla izvēle, sitiens, šahs, nepareizs klikšķis, lēciens, sasalšana, bandinieka pārvēršanās,
+Šahā arī: figūras izvēle, sitiens, šahs, nepareizs klikšķis, lēciens, sasalšana, bandinieka pārvēršanās,
 portāls un monēta.
 
 ## Šaha kods
@@ -256,7 +261,8 @@ portāls un monēta.
 | `ChessBot.cs` | datora spēlētājs (minimax ar alfa-beta nogriešanu) |
 | `ChessGameManagerScript.cs` | klikšķi, datora gājieni, animāciju secība, ziņas un spēles beigas |
 | `ChessBoardScript.cs`, `ChessSquareScript.cs`, `ChessItemScript.cs` | galdiņš, laukumi (izgaismojums, ikonas, marķieri), monētas un kristāli |
-| `ChessPieceScript.cs` | tēls-figūra: iešana, lēcieni, atgrūšana, teleportācija, sasalšana, nosišana |
+| `ChessPieceScript.cs` | viena figūra (baltais karalis – izvēlētais tēls, pārējās – 3D figūras): iešana, lēcieni, atgrūšana, teleportācija, sasalšana, nosišana, pārvēršanās |
+| `ChessPieceModels.cs` | vienkāršās 3D figūras no Unity pamatformām: bandinieks, zirdziņš, laidnis, tornis, dāma, karalis |
 | `ChessHudScript.cs`, `ChessScoreScript.cs` | teksti uz ekrāna un punktu aprēķins |
 
 Noteikumi (`ChessTypes`, `ChessBoardState`, `ChessGame`, `ChessBot`) neizmanto Unity – Unity skripti tikai parāda

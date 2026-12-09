@@ -25,7 +25,7 @@ public class ChessBoardScript : MonoBehaviour
     public Sprite iceIcon;
     public Sprite coinSprite;
     public Sprite crystalSprite;
-    // Markers: a dot for a free square, a ring for a capture, a frame for the selected character
+    // Markers: a dot for a free square, a ring for a capture, a frame for the selected piece
     public Sprite moveMarker;
     public Sprite captureMarker;
     public Sprite selectMarker;
@@ -215,7 +215,7 @@ public class ChessBoardScript : MonoBehaviour
         return item != null ? item.transform.position : SquareTop(square) + Vector3.up * itemHeight;
     }
 
-    // The item flies away when a character picks it up
+    // The item flies away when a piece picks it up
     public void CollectItem(int square)
     {
         if (square < 0 || square >= items.Length || items[square] == null)
@@ -227,7 +227,7 @@ public class ChessBoardScript : MonoBehaviour
 
     // ------------------------------------------------------------------ highlights
 
-    // The square of the selected character gets a frame, the squares where it can go get a dot,
+    // The square of the selected piece gets a frame, the squares where it can go get a dot,
     // and the enemies that it can capture get a red ring
     public void ShowMoves(int from, List<ChessMove> moves, ChessBoardState state)
     {
@@ -244,7 +244,7 @@ public class ChessBoardScript : MonoBehaviour
         }
     }
 
-    // Only a frame around one square (the computer shows which character it is going to move)
+    // Only a frame around one square (the computer shows which piece it is going to move)
     public void ShowSelected(int square)
     {
         ClearMoves();
@@ -338,10 +338,10 @@ public class ChessBoardScript : MonoBehaviour
     {
         switch (field)
         {
-            case ChessField.Spring: return "Spring: the character jumps 2 squares forward";
-            case ChessField.Lava: return "Hot lava: the character is pushed 2 squares back";
-            case ChessField.Portal: return "Portal: the character goes to the other portal";
-            case ChessField.Ice: return "Ice: the character freezes for 2 turns (kings do not freeze)";
+            case ChessField.Spring: return "Spring: the piece jumps 2 squares forward";
+            case ChessField.Lava: return "Hot lava: the piece is pushed 2 squares back";
+            case ChessField.Portal: return "Portal: the piece goes to the other portal";
+            case ChessField.Ice: return "Ice: the piece freezes for 2 turns (kings do not freeze)";
             default: return "";
         }
     }
