@@ -74,7 +74,8 @@ public class SceneChangerScript : MonoBehaviour
         StartCoroutine(Delay("menu", -1, "", -1));
     }
 
-    public IEnumerator Delay(string action, int charIndex, string playerName, int playerCount)
+    // "sceneName" is the game that "play" starts: "Circus" or "Chess"
+    public IEnumerator Delay(string action, int charIndex, string playerName, int playerCount, string sceneName = "Circus")
     {
         if (string.Equals(action, "quit", StringComparison.OrdinalIgnoreCase))
         {
@@ -96,7 +97,7 @@ public class SceneChangerScript : MonoBehaviour
             if (saveLoadScript != null)
                 saveLoadScript.SavePlayerData(charIndex, playerName, playerCount);
             // Loaded by name, because in this project build index 1 is the Settings scene
-            SceneManager.LoadScene("Circus", LoadSceneMode.Single);
+            SceneManager.LoadScene(sceneName, LoadSceneMode.Single);
         }
         else if (string.Equals(action, "menu", StringComparison.OrdinalIgnoreCase))
         {

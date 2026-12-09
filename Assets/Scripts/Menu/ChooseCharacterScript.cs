@@ -17,6 +17,13 @@ public class ChooseCharacterScript : MonoBehaviour
     // Text above the character that shows "current / total", e.g. "1 / 7"
     public TMPro.TMP_Text counterText;
 
+    // After PLAY the player chooses the game: Circus or Chess (against the computer or 2 players)
+    public GameObject characterSelectPanel;
+    public GameObject gameSelectPanel;
+    public TMPro.TMP_Text gameSelectTitle;
+
+    bool starting;
+
 
     void Awake()
     {
@@ -95,10 +102,65 @@ public class ChooseCharacterScript : MonoBehaviour
             PlayerPrefs.SetInt("SelectedCharacter", characterIndex);
             PlayerPrefs.SetString("PlayerName", characterName);
             PlayerPrefs.SetInt("PlayerCount", playerCount);
-            StartCoroutine(
-            sceneChangerScript.Delay("play", characterIndex, characterName, playerCount));
-         
+
+            if (gameSelectPanel != null)
+                ShowGameSelect();
+            else
+                StartGame("Circus");
         } else
             inputField.GetComponent<TMPro.TMP_InputField>().Select();
+    }
+
+    // The menu where the game is chosen
+    void ShowGameSelect()
+    {
+        if (gameSelectTitle != null)
+            gameSelectTitle.text = characterName + ", choose a game!";
+
+        if (characterSelectPanel != null)
+            characterSelectPanel.SetActive(false);
+        gameSelectPanel.SetActive(true);
+    }
+
+    // BACK button of the game menu: back to the characters
+    public void BackToCharacters()
+    {
+        if (starting)
+            return;
+
+        gameSelectPanel.SetActive(false);
+        if (characterSelectPanel != null)
+            characterSelectPanel.SetActive(true);
+    }
+
+    // CIRCUS button: the board game with the dice (2 - 4 players)
+    public void PlayCircus()
+    {
+        StartGame("Circus");
+    }
+
+    // CHESS button: against the computer
+    public void PlayChessVsComputer()
+    {
+        PlayerPrefs.SetInt("ChessMode", 0);
+        StartGame("Chess");
+    }
+
+    // CHESS button: two players on one computer, they take turns with the mouse
+    public void PlayChessTwoPlayers()
+    {
+        PlayerPrefs.SetInt("ChessMode", 1);
+        StartGame("Chess");
+    }
+
+    void StartGame(string sceneName)
+    {
+        // A second click while the scene is loading is ignored
+        if (starting)
+            return;
+
+        starting = true;
+        StartCoroutine(
+            sceneChangerScript.Delay("play", characterIndex, characterName, playerCount, sceneName));
     }
 }
