@@ -100,10 +100,25 @@ public class ChessHudScript : MonoBehaviour
             hintText.text = hint;
     }
 
+    // The legend panel is made just as high as its text (its top side stays where it is),
+    // because the text is shorter when the magic squares are switched off
     public void ShowLegend(string text)
     {
-        if (legendText != null)
-            legendText.text = text;
+        if (legendText == null)
+            return;
+
+        legendText.text = text;
+
+        RectTransform panel = legendText.transform.parent as RectTransform;
+        float textHeight = legendText.preferredHeight;
+        if (panel == null || textHeight <= 0f)
+            return;
+
+        // The text is smaller than the panel by -sizeDelta.y (the empty space above and below it)
+        float height = textHeight - legendText.rectTransform.sizeDelta.y;
+        float top = panel.anchoredPosition.y + panel.sizeDelta.y * (1f - panel.pivot.y);
+        panel.sizeDelta = new Vector2(panel.sizeDelta.x, height);
+        panel.anchoredPosition = new Vector2(panel.anchoredPosition.x, top - height * (1f - panel.pivot.y));
     }
 
     // One line in the list of moves, for example "12. Nb1-c3" (Black moves have another color)

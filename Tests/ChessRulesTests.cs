@@ -23,6 +23,7 @@ public static class ChessRulesTests
         Run("No castling through check", NoCastlingThroughCheck);
         Run("Insufficient material", InsufficientMaterial);
         Run("Threefold repetition", ThreefoldRepetition);
+        Run("Plain board: no magic squares, coins and crystals stay", PlainBoard);
         Run("Magic board is symmetric", MagicBoardIsSymmetric);
         Run("Spring jumps 2 forward", SpringJumps);
         Run("Spring jumps 1 when 2 is taken", SpringShortJump);
@@ -288,11 +289,35 @@ public static class ChessRulesTests
         Equal(ChessStatus.DrawRepetition, game.Status, "status");
     }
 
+    // ------------------------------------------------------------------ the plain black and white board
+
+    // The scene uses this board: the magic squares are switched off
+    static void PlainBoard()
+    {
+        ChessBoardState board = ChessBoardState.CreateStandard(false);
+        int items = 0;
+        for (int s = 0; s < 64; s++)
+        {
+            Equal(ChessField.Normal, board.fields[s], "field on " + ChessBoardState.SquareName(s));
+            Equal(-1, board.portalTargets[s], "portal on " + ChessBoardState.SquareName(s));
+            if (board.items[s] != ChessItem.None)
+                items++;
+        }
+        Equal(6, items, "4 coins and 2 crystals");
+
+        // c4 is a spring on the magic board, here the pawn simply stays on c4
+        ChessGame game = new ChessGame(board);
+        ChessMoveResult result = Play(game, "c2c4");
+        Check(!result.fieldMoved, "no square moves the pawn");
+        Equal(ChessPieceType.Pawn, game.Board.pieces[Sq("c4")], "pawn on c4");
+        Check(!result.LandedOnGoodField && !result.LandedOnBadField, "no lucky or unlucky squares");
+    }
+
     // ------------------------------------------------------------------ magic squares
 
     static void MagicBoardIsSymmetric()
     {
-        ChessBoardState board = ChessBoardState.CreateStandard();
+        ChessBoardState board = ChessBoardState.CreateStandard(true);
         for (int s = 0; s < 64; s++)
         {
             int mirror = 63 - s;
@@ -304,12 +329,12 @@ public static class ChessRulesTests
         Equal(Sq("h5"), board.portalTargets[Sq("a4")], "portal a4 -> h5");
         Equal(Sq("a4"), board.portalTargets[Sq("h5")], "portal h5 -> a4");
         // The normal start position: 20 moves
-        Equal(20, ChessGame.CreateStandard().LegalMoves.Count, "start moves");
+        Equal(20, ChessGame.CreateStandard(true).LegalMoves.Count, "start moves");
     }
 
     static void SpringJumps()
     {
-        ChessGame game = ChessGame.CreateStandard();
+        ChessGame game = ChessGame.CreateStandard(true);
         ChessMoveResult result = Play(game, "c2c4");
         Equal(ChessField.Spring, result.field, "field");
         Check(result.fieldMoved, "the spring moved the pawn");
@@ -323,7 +348,7 @@ public static class ChessRulesTests
 
     static void SpringShortJump()
     {
-        ChessGame game = ChessGame.CreateStandard();
+        ChessGame game = ChessGame.CreateStandard(true);
         Play(game, "e2e3");
         Play(game, "c7c6");     // c6 is taken now
         ChessMoveResult result = Play(game, "f1c4");
@@ -333,7 +358,7 @@ public static class ChessRulesTests
 
     static void BlackSpring()
     {
-        ChessGame game = ChessGame.CreateStandard();
+        ChessGame game = ChessGame.CreateStandard(true);
         Play(game, "a2a3");
         ChessMoveResult result = Play(game, "f7f5");
         Equal(Sq("f3"), result.finalSquare, "black pawn jumps from f5 to f3");
@@ -342,7 +367,7 @@ public static class ChessRulesTests
 
     static void LavaPushesBack()
     {
-        ChessGame game = ChessGame.CreateStandard();
+        ChessGame game = ChessGame.CreateStandard(true);
         ChessMoveResult result = Play(game, "f2f4");
         Equal(ChessField.Lava, result.field, "field");
         Equal(Sq("f2"), result.finalSquare, "the pawn is pushed back home");
@@ -364,7 +389,7 @@ public static class ChessRulesTests
 
     static void PortalTeleports()
     {
-        ChessGame game = ChessGame.CreateStandard();
+        ChessGame game = ChessGame.CreateStandard(true);
         ChessMoveResult result = Play(game, "a2a4");
         Equal(ChessField.Portal, result.field, "field");
         Equal(Sq("h5"), result.finalSquare, "teleported to h5");
@@ -388,7 +413,7 @@ public static class ChessRulesTests
 
     static void IceFreezes()
     {
-        ChessGame game = ChessGame.CreateStandard();
+        ChessGame game = ChessGame.CreateStandard(true);
         Play(game, "e2e3");
         Play(game, "a7a6");
         ChessMoveResult result = Play(game, "f1d3");
@@ -451,7 +476,7 @@ public static class ChessRulesTests
 
     static void CrystalExtraMove()
     {
-        ChessGame game = ChessGame.CreateStandard();
+        ChessGame game = ChessGame.CreateStandard(true);
         ChessMoveResult result = Play(game, "g2g4");
         Equal(ChessItem.Crystal, result.item, "picked up a crystal");
         Check(result.extraMove, "extra move");
@@ -476,7 +501,7 @@ public static class ChessRulesTests
 
     static void CoinPickedUp()
     {
-        ChessGame game = ChessGame.CreateStandard();
+        ChessGame game = ChessGame.CreateStandard(true);
         ChessMoveResult result = Play(game, "e2e4");
         Equal(ChessItem.Coin, result.item, "coin on e4");
         Equal(1, game.Stats[0].coins, "white has a coin");
@@ -517,7 +542,7 @@ public static class ChessRulesTests
 
     static void StatsCount()
     {
-        ChessGame game = ChessGame.CreateStandard();
+        ChessGame game = ChessGame.CreateStandard(true);
         Play(game, "a2a3");
         Play(game, "c7c5");   // lava (bad for black)
         Equal(1, game.Stats[1].badFields, "black bad");
@@ -558,7 +583,8 @@ public static class ChessRulesTests
 
         for (int seed = 1; seed <= 4; seed++)
         {
-            ChessGame game = ChessGame.CreateStandard();
+            // Half of the games on the plain board, half with the magic squares
+            ChessGame game = ChessGame.CreateStandard(seed % 2 == 0);
             ChessBot white = new ChessBot(3, seed);
             ChessBot black = new ChessBot(3, seed + 100);
 

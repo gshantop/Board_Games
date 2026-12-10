@@ -50,6 +50,9 @@ public class ChessGameManagerScript : MonoBehaviour
     public int graveyardRowLength = 8;
 
     [Header("Game")]
+    // Springs, lava, ice and portals on the board. Switched off: the board is plain black and white
+    // (the coins and crystals are on the board in both cases)
+    public bool magicSquares = false;
     // How many moves ahead the computer looks (2 = normal, 3 = hard)
     public int botDepth = 2;
     public float botThinkTime = 0.6f;
@@ -108,7 +111,7 @@ public class ChessGameManagerScript : MonoBehaviour
         playerCharacters[0] = Mathf.Clamp(PlayerPrefs.GetInt("SelectedCharacter", 0), 0, characterPrefabs.Length - 1);
         playerCharacters[1] = OtherCharacter(playerCharacters[0]);
 
-        game = ChessGame.CreateStandard();
+        game = ChessGame.CreateStandard(magicSquares);
         bot = new ChessBot(botDepth, Random.Range(0, 100000));
 
         board.Setup(game.Board);
@@ -959,8 +962,8 @@ public class ChessGameManagerScript : MonoBehaviour
             title = draw ? "DRAW" : playerNames[(int)winner].ToUpper() + " WINS!";
             subtitle = draw ? ChessGame.StatusText(game.Status)
                 : "Checkmate after " + game.Stats[(int)winner].moves + " moves";
-            statsText = ChessScoreScript.Summary(playerNames[0], game.Stats[0], results[0], GameTime) + "\n\n" +
-                ChessScoreScript.Summary(playerNames[1], game.Stats[1], results[1], GameTime);
+            statsText = ChessScoreScript.Summary(playerNames[0], game.Stats[0], results[0], GameTime, magicSquares) + "\n\n" +
+                ChessScoreScript.Summary(playerNames[1], game.Stats[1], results[1], GameTime, magicSquares);
             scoreText = "Both results are saved in the chess leaderboard";
         }
         else
@@ -971,7 +974,7 @@ public class ChessGameManagerScript : MonoBehaviour
 
             subtitle = draw ? ChessGame.StatusText(game.Status)
                 : (humanWon ? "Checkmate! You beat " + playerNames[1] : playerNames[1] + " gave you checkmate");
-            statsText = ChessScoreScript.Explain(game.Stats[0], results[0], GameTime);
+            statsText = ChessScoreScript.Explain(game.Stats[0], results[0], GameTime, magicSquares);
             scoreText = "SCORE: " + scores[0] + (places[0] > 0 ? "   (#" + places[0] + " in chess leaderboard)" : "");
         }
 
@@ -1046,20 +1049,27 @@ public class ChessGameManagerScript : MonoBehaviour
 
     string LegendText()
     {
-        // The portal pair is read from the rules, so the text is always right
-        string portals = "";
-        for (int i = 0; i < ChessBoardState.Size; i++)
+        string text = "<b>BONUSES</b>\n";
+
+        if (magicSquares)
         {
-            int other = game.Board.portalTargets[i];
-            if (game.Board.fields[i] == ChessField.Portal && other > i)
-                portals = " " + ChessBoardState.SquareName(i) + "-" + ChessBoardState.SquareName(other);
+            // The portal pair is read from the rules, so the text is always right
+            string portals = "";
+            for (int i = 0; i < ChessBoardState.Size; i++)
+            {
+                int other = game.Board.portalTargets[i];
+                if (game.Board.fields[i] == ChessField.Portal && other > i)
+                    portals = " " + ChessBoardState.SquareName(i) + "-" + ChessBoardState.SquareName(other);
+            }
+
+            text = "<b>MAGIC SQUARES</b>\n" +
+                "<color=#8CE65A>Spring</color>  2 squares forward\n" +
+                "<color=#FF7A3D>Lava</color>  2 squares back\n" +
+                "<color=#C99BFF>Portal</color>" + portals + "\n" +
+                "<color=#8FE3FF>Ice</color>  frozen for 2 turns\n";
         }
 
-        return "<b>MAGIC SQUARES</b>\n" +
-            "<color=#8CE65A>Spring</color>  2 squares forward\n" +
-            "<color=#FF7A3D>Lava</color>  2 squares back\n" +
-            "<color=#C99BFF>Portal</color>" + portals + "\n" +
-            "<color=#8FE3FF>Ice</color>  frozen for 2 turns\n" +
+        return text +
             "<color=#7FF0FF>Crystal</color>  one more move\n" +
             "<color=#FFD447>Coin</color>  +" + ChessScoreScript.CoinPoints + " points";
     }

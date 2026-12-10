@@ -18875,7 +18875,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 33131d70ab085f2bd57645ada41fb746, type: 2}
+  - {fileID: 2100000, guid: 23075fe3407abdf15273b1a58d7cced7, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -18910,7 +18910,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   index: 19
-  field: 4
+  field: 0
   icon: {fileID: 0}
   marker: {fileID: 0}
 --- !u!1 &1764275067
@@ -19390,7 +19390,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 48627809e8f2219a123afe68d992985c, type: 2}
+  - {fileID: 2100000, guid: 23075fe3407abdf15273b1a58d7cced7, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -19425,7 +19425,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   index: 24
-  field: 3
+  field: 0
   icon: {fileID: 0}
   marker: {fileID: 0}
 --- !u!1 &806902167
@@ -19596,7 +19596,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 3b05f99737cad79ade6e830d4b221539, type: 2}
+  - {fileID: 2100000, guid: 23075fe3407abdf15273b1a58d7cced7, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -19631,7 +19631,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   index: 26
-  field: 1
+  field: 0
   icon: {fileID: 0}
   marker: {fileID: 0}
 --- !u!1 &574509348
@@ -19905,7 +19905,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 1fee9be106c447510769556ea9016bbc, type: 2}
+  - {fileID: 2100000, guid: ebea163fc40f8d2ad1147b56c2c952f8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -19940,7 +19940,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   index: 29
-  field: 2
+  field: 0
   icon: {fileID: 0}
   marker: {fileID: 0}
 --- !u!1 &825812371
@@ -20420,7 +20420,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 1fee9be106c447510769556ea9016bbc, type: 2}
+  - {fileID: 2100000, guid: ebea163fc40f8d2ad1147b56c2c952f8, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -20455,7 +20455,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   index: 34
-  field: 2
+  field: 0
   icon: {fileID: 0}
   marker: {fileID: 0}
 --- !u!1 &819278613
@@ -20729,7 +20729,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 3b05f99737cad79ade6e830d4b221539, type: 2}
+  - {fileID: 2100000, guid: 23075fe3407abdf15273b1a58d7cced7, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -20764,7 +20764,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   index: 37
-  field: 1
+  field: 0
   icon: {fileID: 0}
   marker: {fileID: 0}
 --- !u!1 &231074431
@@ -20935,7 +20935,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 48627809e8f2219a123afe68d992985c, type: 2}
+  - {fileID: 2100000, guid: 23075fe3407abdf15273b1a58d7cced7, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -20970,7 +20970,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   index: 39
-  field: 3
+  field: 0
   icon: {fileID: 0}
   marker: {fileID: 0}
 --- !u!1 &1203933648
@@ -21450,7 +21450,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 33131d70ab085f2bd57645ada41fb746, type: 2}
+  - {fileID: 2100000, guid: 23075fe3407abdf15273b1a58d7cced7, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -21485,7 +21485,7 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier:
   index: 44
-  field: 4
+  field: 0
   icon: {fileID: 0}
   marker: {fileID: 0}
 --- !u!1 &1170532204
@@ -27449,8 +27449,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 190, y: -480}
-  m_SizeDelta: {x: 340, y: 270}
+  m_AnchoredPosition: {x: 190, y: -405}
+  m_SizeDelta: {x: 340, y: 120}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1841590656
 CanvasRenderer:
@@ -27555,7 +27555,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<b>MAGIC SQUARES</b>\nSpring  2 squares forward\nLava  2 squares back\nPortal\nIce  frozen for 2 turns\nCrystal  one more move\nCoin  +10 points"
+  m_text: "<b>BONUSES</b>\nCrystal  one more move\nCoin  +10 points"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9fbfb72e1d783414c8bdef3692f20380, type: 2}
   m_sharedMaterial: {fileID: 5479805779897453701, guid: 9fbfb72e1d783414c8bdef3692f20380, type: 2}
@@ -27949,6 +27949,7 @@ MonoBehaviour:
   blackGraveyard: {x: 5.2, y: 0, z: 3.3}
   graveyardSpacing: 0.9
   graveyardRowLength: 8
+  magicSquares: 0
   botDepth: 2
   botThinkTime: 0.6
   stepDuration: 0.3

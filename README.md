@@ -1,7 +1,7 @@
 # Board Games – "Cirks" un "Šahs" (Unity 2.5D galda spēles)
 
 Divas galda spēles vienā Unity projektā (C#): kauliņu spēle **Cirks** 2–4 spēlētājiem un
-**Šahs** ar maģiskajiem laukumiem – pret datoru vai diviem spēlētājiem pie viena datora.
+**Šahs** uz melnbalta galdiņa – pret datoru vai diviem spēlētājiem pie viena datora.
 Projekts turpina lekciju laikā iesākto Unity 2.5D projektu (tēmas noslēguma darbs).
 
 Spēlētājs izvēlas vienu no 7 animētiem tēliem, ievada vārdu un pēc tam izvēlas spēli:
@@ -9,7 +9,8 @@ Spēlētājs izvēlas vienu no 7 animētiem tēliem, ievada vārdu un pēc tam i
 - **Cirks** – sacensība ar datora spēlētājiem: pirmais, kurš aizlec līdz laukumam **FINISH**, uzvar.
   Ceļā ir labie laukumi, kas palīdz, un kaitīgie laukumi, kas traucē.
 - **Šahs** – šahs pēc visiem noteikumiem: izvēlētais tēls ir baltais karalis, visas pārējās figūras ir vienkāršas 3D šaha figūras.
-  Uz galdiņa ir maģiskie laukumi, kas spēli paātrina (atspere, kristāls) vai palēnina (lava, ledus).
+  Galdiņš ir parasts melnbalts, uz tā ir monētas (+10 punkti) un kristāli (vēl viens gājiens). Maģiskos laukumus,
+  kas spēli paātrina (atspere) vai palēnina (lava, ledus), var ieslēgt inspektorā (**Magic Squares**).
 
 Šaha aina, spēles izvēles izvēlne un atsevišķās sasniegumu tabulas ir izstrādātas zarā **`chess`**.
 
@@ -29,7 +30,7 @@ Spēlētājs izvēlas vienu no 7 animētiem tēliem, ievada vārdu un pēc tam i
 | **Circus** | Pati spēle: cirka arēna ūdenī – kvadrātveida trase no 36 laukumiem uz smilšu arēnas ar sarkanbaltu malu un stabiņiem stūros, portāli un monētas uz laukuma, 3D kauliņš ar fiziku uz pjedestāla arēnas vidū, 2D tēli 3D pasaulē (2.5D). |
 <img width="1107" height="557" alt="image" src="https://github.com/user-attachments/assets/a9a27ab1-adc9-403e-908a-04df02de0fa2" />
 
-| **Chess** | Šaha spēle uz tās pašas cirka arēnas ūdenī: 8×8 galdiņš no gaiša un tumša marmora laukumiem ar koka rāmi, burtiem a–h, cipariem 1–8 un stabiņiem stūros; baltais karalis ir izvēlētais 2D tēls 3D pasaulē (2.5D) ar kroni virs galvas, pārējās figūras ir vienkāršas 3D šaha figūras; maģiskie laukumi ar kustīgām ikonām, monētas un kristāli; ekrāna malās spēlētāji, maģisko laukumu leģenda un pēdējie gājieni. |
+| **Chess** | Šaha spēle uz tās pašas cirka arēnas ūdenī: melnbalts 8×8 galdiņš no balta un melna marmora laukumiem ar koka rāmi, burtiem a–h, cipariem 1–8 un stabiņiem stūros; baltais karalis ir izvēlētais 2D tēls 3D pasaulē (2.5D) ar kroni virs galvas, pārējās figūras ir vienkāršas 3D šaha figūras; monētas un kristāli (un maģiskie laukumi ar kustīgām ikonām, ja tie ieslēgti); ekrāna malās spēlētāji, bonusu leģenda un pēdējie gājieni. |
 
 ## Spēles izvēle
 
@@ -102,8 +103,8 @@ pieliktu matu. Gājiens nav atļauts, ja pēc tā (kopā ar maģiskā laukuma ef
 **Režīmi:**
 
 - **Pret datoru** – tu spēlē ar baltajiem, dators ar melnajiem. Dators izmēģina savus gājienus un pretinieka
-  atbildes uz galdiņa kopijām (minimax ar alfa-beta nogriešanu); kopijās darbojas arī maģiskie laukumi,
-  tāpēc dators zina, ka lava atgrūž atpakaļ un kristāls dod vēl vienu gājienu. Datora vārds tiek izvēlēts nejauši.
+  atbildes uz galdiņa kopijām (minimax ar alfa-beta nogriešanu); kopijās darbojas arī kristāli un monētas
+  (un maģiskie laukumi, ja tie ieslēgti), tāpēc dators zina, ka kristāls dod vēl vienu gājienu un lava atgrūž atpakaļ. Datora vārds tiek izvēlēts nejauši.
 - **2 spēlētāji** – abi spēlē pie viena datora pēc kārtas: baltos – spēlētājs ar ievadīto vārdu, melnos – "Player 2".
   Sasniegumu tabulā tiek ierakstīti abu spēlētāju rezultāti.
 
@@ -134,7 +135,8 @@ Visām figūrām ir vienāda apaļa pamatne. Nosistās figūras aizlido uz galdi
 - **Klikšķis uz atzīmētā laukuma** – gājiens. Klikšķis uz citas savas figūras izvēlas to.
 - **Labā peles poga** – atceļ izvēli. **ESC** vai **PAUSE** – pauze.
 - **Kursors** mainās virs figūras, ar kuru var iet, virs laukuma, kur var iet, un virs figūras, kuru var nosist.
-  Uzbraucot uz maģiskā laukuma vai sasalušas figūras, augšā parādās paskaidrojums.
+  Uzbraucot uz monētas, kristāla, maģiskā laukuma vai sasalušas figūras, augšā parādās paskaidrojums.
+  Laukums zem peles kļūst gaišāks.
 - Pēdējā gājiena laukumi ir iekrāsoti, karalis šahā mirgo sarkans, zvaigzne virs karaļa rāda, kuram ir gājiens.
 
 ### Animācijas
@@ -154,10 +156,23 @@ Visām figūrām ir vienāda apaļa pamatne. Nosistās figūras aizlido uz galdi
 | ledus | – (karalis nesasalst) | figūra kļūst gaiši zila, virs tās "ICE 2", "ICE 1" |
 | spēles beigas | uzvara – Attack, zaudējums – Hurt | uzvarētāji šūpojas uz priekšu, zaudētāji noliecas atpakaļ; konfeti |
 
-Galdiņa laukumi iespiežas, kad uz tiem nolec figūra, maģisko laukumu ikonas kustas (atspere lēkā, portāls griežas,
-lava pulsē, ledus mirgo), monētas griežas, kristāli mirdz un, kad tos paņem, aizlido.
+Atsperes, lavas, portāla un ledus animācijas ir redzamas tikai tad, ja maģiskie laukumi ir ieslēgti.
 
-### Maģiskie laukumi – paātrina vai palēnina spēli
+Galdiņa laukumi iespiežas, kad uz tiem nolec figūra, monētas griežas, kristāli mirdz un, kad tos paņem, aizlido;
+maģisko laukumu ikonas kustas (atspere lēkā, portāls griežas, lava pulsē, ledus mirgo).
+
+### Galdiņš, bonusi un maģiskie laukumi
+
+Galdiņš ir parasts melnbalts – balti un melni marmora laukumi. Uz tā vienmēr ir bonusi:
+
+| Bonuss | Kur | Efekts |
+|--------|-----|--------|
+| **Kristāls** | g4, b5 | paātrina spēli: spēlētājs uzreiz izdara vēl vienu gājienu (ja gājiens nepieteica šahu) |
+| **Monēta** | e4, d5, b3, g6 | +10 punkti tam, kurš to paņem |
+
+**Maģiskie laukumi** pēc noklusējuma ir izslēgti. Tos var ieslēgt Unity inspektorā: ainā **Chess** objekta
+`ScriptHolder` komponentē **Chess Game Manager Script** jāatzīmē **Magic Squares**. Tad uz galdiņa parādās
+krāsaini laukumi, kas spēli paātrina vai palēnina (un leģendā – to apraksts):
 
 | Laukums | Kur | Efekts |
 |---------|-----|--------|
@@ -165,8 +180,6 @@ lava pulsē, ledus mirgo), monētas griežas, kristāli mirdz un, kad tos paņem
 | **Lava** | f4, c5 | kaitīgais: figūru atgrūž līdz 2 laukumiem atpakaļ (līdz pirmajam aizņemtajam laukumam); bandinieku neatgrūž uz pirmo rindu |
 | **Portāls** (violets) | a4 ↔ h5 | figūra pārceļas uz otru portālu, ja tas ir brīvs; uz priekšu – labais, atpakaļ – kaitīgais |
 | **Ledus** | d3, e6 | kaitīgais: figūra sasalst un nevar iet 2 sava spēlētāja gājienus (bet joprojām apdraud laukumus un var pieteikt šahu); karalis nesasalst |
-| **Kristāls** | g4, b5 | labais: spēlētājs uzreiz izdara vēl vienu gājienu (ja gājiens nepieteica šahu) |
-| **Monēta** | e4, d5, b3, g6 | +10 punkti tam, kurš to paņem |
 
 Maģiskais laukums darbojas tai figūrai, kura beidz gājienu uz tā (rokādē laukumi nedarbojas), un tikai vienu reizi
 gājienā: ja atspere aizsūta figūru uz lavu, lava vairs nedarbojas. Bandinieks, kuru atspere aizsūta uz pēdējo rindu,
@@ -178,9 +191,9 @@ tāpēc abiem spēlētājiem ir vienādas iespējas.
 ```
 punkti = 100 par uzvaru (40 par neizšķirtu)
        + 5 × nosisto figūru vērtība (bandinieks 1, zirdziņš 3, laidnis 3, tornis 5, dāma 9)
-       + 15 par katru labo laukumu (atspere, portāls uz priekšu, kristāls)
+       + 15 par katru kristālu un labo laukumu (atspere, portāls uz priekšu)
        + 10 par katru monētu
-       − 10 par katru kaitīgo laukumu (lava, ledus, portāls atpakaļ)
+       − 10 par katru kaitīgo laukumu (lava, ledus, portāls atpakaļ – tikai ar maģiskajiem laukumiem)
        − 1 par katrām 10 spēles sekundēm
 ```
 
@@ -270,15 +283,16 @@ to, ko noteikumi izlēma (`ChessMoveResult`), tāpēc noteikumus var pārbaudīt
 
 ## Testi
 
-`Tests/ChessRulesTests.cs` – 32 automātiskie testi šaha noteikumiem: gājienu skaits pazīstamās pozīcijās (*perft*),
-mats, pats, pārvēršanās, sišana garāmejot, rokāde, neizšķirti, katrs maģiskais laukums, kristāli un monētas,
+`Tests/ChessRulesTests.cs` – 33 automātiskie testi šaha noteikumiem: gājienu skaits pazīstamās pozīcijās (*perft*),
+mats, pats, pārvēršanās, sišana garāmejot, rokāde, neizšķirti, melnbaltais galdiņš bez maģiskajiem laukumiem,
+katrs maģiskais laukums, kristāli un monētas,
 statistika, datora gājieni un pilnas datora pret datoru spēles. Palaišana (vajag Mono: `mcs` un `mono`):
 
 ```
 sh Tests/run_tests.sh
 ```
 
-Rezultāts: `Passed: 32   Failed: 0`. Testi atrodas ārpus mapes `Assets`, tāpēc Unity tos nekompilē.
+Rezultāts: `Passed: 33   Failed: 0`. Testi atrodas ārpus mapes `Assets`, tāpēc Unity tos nekompilē.
 
 ## Palaišana un būvēšana
 

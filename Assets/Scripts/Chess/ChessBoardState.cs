@@ -58,12 +58,14 @@ public class ChessBoardState
 
     // ------------------------------------------------------------------ setup
 
-    // The normal chess start position with the magic squares of this game
-    public static ChessBoardState CreateStandard()
+    // The normal chess start position with the coins and crystals of this game.
+    // magicSquares = true: also the springs, lava, ice and portals
+    // (the scene does not use them: the board is plain black and white there)
+    public static ChessBoardState CreateStandard(bool magicSquares)
     {
         ChessBoardState board = new ChessBoardState();
         board.SetupStandardPieces();
-        board.SetupDefaultMagic();
+        board.SetupDefaultMagic(magicSquares);
         return board;
     }
 
@@ -112,10 +114,10 @@ public class ChessBoardState
             castling[i] = true;
     }
 
-    // The magic squares are placed symmetrically, so both players have the same chances:
-    //   springs c4 f5, lava f4 c5, ice d3 e6, portals a4 <-> h5,
-    //   crystals g4 b5, coins e4 d5 b3 g6
-    public void SetupDefaultMagic()
+    // The magic squares and items are placed symmetrically, so both players have the same chances:
+    //   springs c4 f5, lava f4 c5, ice d3 e6, portals a4 <-> h5 (only when magicSquares is true),
+    //   crystals g4 b5, coins e4 d5 b3 g6 (always)
+    public void SetupDefaultMagic(bool magicSquares)
     {
         for (int i = 0; i < Size; i++)
         {
@@ -124,13 +126,16 @@ public class ChessBoardState
             items[i] = ChessItem.None;
         }
 
-        fields[ParseSquare("c4")] = ChessField.Spring;
-        fields[ParseSquare("f5")] = ChessField.Spring;
-        fields[ParseSquare("f4")] = ChessField.Lava;
-        fields[ParseSquare("c5")] = ChessField.Lava;
-        fields[ParseSquare("d3")] = ChessField.Ice;
-        fields[ParseSquare("e6")] = ChessField.Ice;
-        SetPortalPair(ParseSquare("a4"), ParseSquare("h5"));
+        if (magicSquares)
+        {
+            fields[ParseSquare("c4")] = ChessField.Spring;
+            fields[ParseSquare("f5")] = ChessField.Spring;
+            fields[ParseSquare("f4")] = ChessField.Lava;
+            fields[ParseSquare("c5")] = ChessField.Lava;
+            fields[ParseSquare("d3")] = ChessField.Ice;
+            fields[ParseSquare("e6")] = ChessField.Ice;
+            SetPortalPair(ParseSquare("a4"), ParseSquare("h5"));
+        }
 
         items[ParseSquare("g4")] = ChessItem.Crystal;
         items[ParseSquare("b5")] = ChessItem.Crystal;

@@ -38,9 +38,10 @@ public class ChessGame
         UpdateStatus();
     }
 
-    public static ChessGame CreateStandard()
+    // A new game from the normal start position (with or without the magic squares)
+    public static ChessGame CreateStandard(bool magicSquares)
     {
-        return new ChessGame(ChessBoardState.CreateStandard());
+        return new ChessGame(ChessBoardState.CreateStandard(magicSquares));
     }
 
     public ChessSide SideToMove

@@ -108,8 +108,9 @@ public class ChessSquareScript : MonoBehaviour
             amount *= 0.55f + 0.45f * Mathf.Sin(Time.time * 6f);
 
         Color color = Color.Lerp(baseColor, tintColor, amount);
+        // Mixed with white (not multiplied), so that a black square gets lighter too
         if (hover)
-            color *= 1.3f;
+            color = Color.Lerp(color, Color.white, 0.25f);
 
         color.a = 1f;
         // "material" (not "sharedMaterial") makes a copy of the material for this square only,
