@@ -22,6 +22,10 @@ public class ChessPieceScript : MonoBehaviour
     // How high above the feet the badge floats (in sprite units)
     public float badgeOffset = 7.6f;
     public float badgeSize = 0.3f;
+    // The pictures are moved this much closer to the camera, so the round base can not hide
+    // the feet and the pieces behind the king can not hide the badge
+    public float characterPull = 0.35f;
+    public float badgePull = 1.5f;
 
     [Header("All pieces")]
     // How big a captured piece is at the side of the board
@@ -40,6 +44,7 @@ public class ChessPieceScript : MonoBehaviour
     Transform badge;
     SpriteRenderer badgeRenderer;
     Material badgeMaterial;
+    Vector3 badgeScale = Vector3.one;
     Vector3 characterScale = Vector3.one;
     Color tint = Color.white;
     bool lookLeft;
@@ -150,7 +155,8 @@ public class ChessPieceScript : MonoBehaviour
 
         badgeRenderer.sprite = sprite;
         if (sprite != null)
-            badge.localScale = Vector3.one * badgeSize / Mathf.Max(0.01f, sprite.bounds.size.x);
+            badgeScale = Vector3.one * badgeSize / Mathf.Max(0.01f, sprite.bounds.size.x);
+        badge.localScale = badgeScale;
     }
 
     // A flat disc under the character's feet. It stays on the ground when the character jumps, like a shadow.
@@ -235,18 +241,36 @@ public class ChessPieceScript : MonoBehaviour
         Vector3 ground = transform.position + Vector3.up * (airHeight + SelectedHop());
 
         float hoverScale = hovered && !selected ? 1.08f : 1f;
-        character.localScale = Vector3.Scale(characterScale, squash) * hoverScale;
+        Vector3 scale = Vector3.Scale(characterScale, squash) * hoverScale;
         character.rotation = cam.transform.rotation * Quaternion.Euler(0f, 0f, spin);
 
-        // The feet stand on the ground (the sprite pivot is in the middle of the picture)
-        float height = character.lossyScale.y;
-        character.position = ground + up * feetOffset * height;
+        // The feet stand on the ground (the sprite pivot is in the middle of the picture).
+        // The picture leans back like the camera, so the front half of the round base
+        // would hide the feet: the picture is moved a little closer to the camera.
+        float height = scale.y * transform.lossyScale.y;
+        float keep = PullToCamera(character, ground + up * feetOffset * height, characterPull, cam);
+        character.localScale = scale * keep;
 
         if (badge != null)
         {
+            // "Above the head" on the screen is over the next square, where a piece could hide the badge
             badge.rotation = cam.transform.rotation;
-            badge.position = ground + up * badgeOffset * height;
+            keep = PullToCamera(badge, ground + up * badgeOffset * height, badgePull, cam);
+            badge.localScale = badgeScale * keep;
         }
+    }
+
+    // Moves a flat picture closer to the camera along the line of sight. It stays at the same place
+    // on the screen and is made smaller by the same amount, so it looks just the same,
+    // but now it is in front of the things that could hide it.
+    // Returns how much smaller the picture must be (1 = the same size).
+    static float PullToCamera(Transform picture, Vector3 place, float pull, Camera cam)
+    {
+        Vector3 fromCamera = place - cam.transform.position;
+        float distance = fromCamera.magnitude;
+        float keep = distance > 0.01f ? Mathf.Max(0.5f, (distance - pull) / distance) : 1f;
+        picture.position = cam.transform.position + fromCamera * keep;
+        return keep;
     }
 
     // The 3D piece hops a little while it walks, leans forward when it runs or attacks,

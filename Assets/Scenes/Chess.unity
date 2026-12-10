@@ -27941,7 +27941,7 @@ MonoBehaviour:
   spriteMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   modelScale: 0.85
   pieceBaseMaterial: {fileID: 2100000, guid: 3169230aed8a19d24855e477d5865301, type: 2}
-  whiteBaseColor: {r: 0.96, g: 0.93, b: 0.84, a: 1}
+  whiteBaseColor: {r: 0.66, g: 0.63, b: 0.56, a: 1}
   blackBaseColor: {r: 0.22, g: 0.18, b: 0.25, a: 1}
   whiteTint: {r: 1, g: 1, b: 1, a: 1}
   labelFont: {fileID: 11400000, guid: 9fbfb72e1d783414c8bdef3692f20380, type: 2}

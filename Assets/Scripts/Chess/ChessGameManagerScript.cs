@@ -35,7 +35,9 @@ public class ChessGameManagerScript : MonoBehaviour
     public float modelScale = 0.85f;
     // The material of the 3D pieces and of the round base under the king
     public Material pieceBaseMaterial;
-    public Color whiteBaseColor = new Color(0.96f, 0.93f, 0.84f);
+    // Ivory, not pure white: the light of the scene is bright, and pure white pieces
+    // would look like flat white spots (the shape could not be seen on the light squares)
+    public Color whiteBaseColor = new Color(0.66f, 0.63f, 0.56f);
     public Color blackBaseColor = new Color(0.22f, 0.18f, 0.25f);
     public Color whiteTint = Color.white;
     // The font of the "ICE 2" label above a frozen piece

@@ -112,7 +112,7 @@ pieliktu matu. Gājiens nav atļauts, ja pēc tā (kopā ar maģiskā laukuma ef
 | Figūra | Izskats |
 |--------|---------|
 | Baltais karalis | tēls, kuru izvēlējies galvenajā izvēlnē: animēts 2D tēls uz apaļas pamatnes ar kroni virs galvas |
-| Visas pārējās figūras (arī melnais karalis) | vienkāršas 3D šaha figūras – baltas vai tumšas |
+| Visas pārējās figūras (arī melnais karalis) | vienkāršas 3D šaha figūras – ziloņkaula krāsā (baltie) vai tumšas (melnie) |
 
 3D figūras ir saliktas no Unity pamatformām (cilindri, lodes, kubi, kapsulas) skriptā `ChessPieceModels.cs`:
 
