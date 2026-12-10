@@ -23,7 +23,7 @@ public static class ChessRulesTests
         Run("No castling through check", NoCastlingThroughCheck);
         Run("Insufficient material", InsufficientMaterial);
         Run("Threefold repetition", ThreefoldRepetition);
-        Run("Plain board: no magic squares, coins and crystals stay", PlainBoard);
+        Run("Plain board: normal chess, no magic squares or bonuses", PlainBoard);
         Run("Magic board is symmetric", MagicBoardIsSymmetric);
         Run("Spring jumps 2 forward", SpringJumps);
         Run("Spring jumps 1 when 2 is taken", SpringShortJump);
@@ -303,7 +303,7 @@ public static class ChessRulesTests
             if (board.items[s] != ChessItem.None)
                 items++;
         }
-        Equal(6, items, "4 coins and 2 crystals");
+        Equal(0, items, "no coins and no crystals");
 
         // c4 is a spring on the magic board, here the pawn simply stays on c4
         ChessGame game = new ChessGame(board);
@@ -311,6 +311,13 @@ public static class ChessRulesTests
         Check(!result.fieldMoved, "no square moves the pawn");
         Equal(ChessPieceType.Pawn, game.Board.pieces[Sq("c4")], "pawn on c4");
         Check(!result.LandedOnGoodField && !result.LandedOnBadField, "no lucky or unlucky squares");
+
+        // d5 has a coin on the magic board, here it is an empty square
+        result = Play(game, "d7d5");
+        Equal(ChessItem.None, result.item, "no item on d5");
+        Check(!result.extraMove, "no extra move");
+        Equal(0, game.Stats[1].coins, "no coins for Black");
+        Equal(ChessSide.White, game.SideToMove, "White moves next");
     }
 
     // ------------------------------------------------------------------ magic squares

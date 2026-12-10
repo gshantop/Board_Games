@@ -35,23 +35,27 @@ public class ChessGameManagerScript : MonoBehaviour
     public float modelScale = 0.85f;
     // The material of the 3D pieces and of the round base under the king
     public Material pieceBaseMaterial;
-    // Ivory, not pure white: the light of the scene is bright, and pure white pieces
-    // would look like flat white spots (the shape could not be seen on the light squares)
-    public Color whiteBaseColor = new Color(0.66f, 0.63f, 0.56f);
+    // Light wood, not pure white: the light of the scene is bright and the light squares are white marble,
+    // so white (or ivory) pieces would melt into the light squares. This darker color is easy to see
+    // on both colors of squares and is still clearly lighter than the black pieces.
+    public Color whiteBaseColor = new Color(0.54f, 0.47f, 0.36f);
     public Color blackBaseColor = new Color(0.22f, 0.18f, 0.25f);
     public Color whiteTint = Color.white;
     // The font of the "ICE 2" label above a frozen piece
     public TMP_FontAsset labelFont;
 
     [Header("Captured pieces stand at the sides of the board")]
-    public Vector3 whiteGraveyard = new Vector3(-5.2f, 0f, -3.3f);
-    public Vector3 blackGraveyard = new Vector3(5.2f, 0f, 3.3f);
+    // Close to the board, so they are not hidden under the panels at the sides of the screen
+    public Vector3 whiteGraveyard = new Vector3(-5f, 0f, -3.3f);
+    public Vector3 blackGraveyard = new Vector3(5f, 0f, 3.3f);
+    // Distance between two pieces in a row and between two rows
     public float graveyardSpacing = 0.9f;
+    public float graveyardColumnSpacing = 0.7f;
     public int graveyardRowLength = 8;
 
     [Header("Game")]
-    // Springs, lava, ice and portals on the board. Switched off: the board is plain black and white
-    // (the coins and crystals are on the board in both cases)
+    // Springs, lava, ice, portals, coins and crystals on the board (the squares that speed up or slow down the game).
+    // Switched off: plain chess on a black and white board, without any bonuses
     public bool magicSquares = false;
     // How many moves ahead the computer looks (2 = normal, 3 = hard)
     public int botDepth = 2;
@@ -117,7 +121,7 @@ public class ChessGameManagerScript : MonoBehaviour
         board.Setup(game.Board);
         SpawnPieces();
 
-        hud.SetPlayers(playerNames[0], playerNames[1], isHuman[0], isHuman[1]);
+        hud.SetPlayers(playerNames[0], playerNames[1], isHuman[0], isHuman[1], magicSquares);
         hud.ShowLegend(LegendText());
         RefreshHud();
 
@@ -202,9 +206,16 @@ public class ChessGameManagerScript : MonoBehaviour
             RefreshHud();
             ShowCheck();
 
+            // The star floats above the white king (the chosen character) when it is White's turn.
+            // The black king stands at the far side of the board: there the star would be under the turn banner.
             ChessPieceScript king = KingOf(side);
-            if (turnMarker != null && king != null)
-                turnMarker.target = king.transform;
+            if (turnMarker != null)
+            {
+                bool showStar = side == ChessSide.White && king != null;
+                turnMarker.gameObject.SetActive(showStar);
+                if (showStar)
+                    turnMarker.target = king.transform;
+            }
 
             if (sounds != null)
                 sounds.Turn();
@@ -1032,7 +1043,7 @@ public class ChessGameManagerScript : MonoBehaviour
         bool white = side == ChessSide.White;
 
         Vector3 start = white ? whiteGraveyard : blackGraveyard;
-        Vector3 offset = new Vector3((white ? -0.8f : 0.8f) * column, 0f, (white ? 1f : -1f) * row * graveyardSpacing);
+        Vector3 offset = new Vector3((white ? -1f : 1f) * column * graveyardColumnSpacing, 0f, (white ? 1f : -1f) * row * graveyardSpacing);
         return board.transform.TransformPoint(start + offset);
     }
 
@@ -1047,29 +1058,27 @@ public class ChessGameManagerScript : MonoBehaviour
         return side == ChessSide.White ? "White" : "Black";
     }
 
+    // The text of the legend panel. Plain chess has nothing to explain: then the text is empty
+    // and the HUD hides the panel.
     string LegendText()
     {
-        string text = "<b>BONUSES</b>\n";
+        if (!magicSquares)
+            return "";
 
-        if (magicSquares)
+        // The portal pair is read from the rules, so the text is always right
+        string portals = "";
+        for (int i = 0; i < ChessBoardState.Size; i++)
         {
-            // The portal pair is read from the rules, so the text is always right
-            string portals = "";
-            for (int i = 0; i < ChessBoardState.Size; i++)
-            {
-                int other = game.Board.portalTargets[i];
-                if (game.Board.fields[i] == ChessField.Portal && other > i)
-                    portals = " " + ChessBoardState.SquareName(i) + "-" + ChessBoardState.SquareName(other);
-            }
-
-            text = "<b>MAGIC SQUARES</b>\n" +
-                "<color=#8CE65A>Spring</color>  2 squares forward\n" +
-                "<color=#FF7A3D>Lava</color>  2 squares back\n" +
-                "<color=#C99BFF>Portal</color>" + portals + "\n" +
-                "<color=#8FE3FF>Ice</color>  frozen for 2 turns\n";
+            int other = game.Board.portalTargets[i];
+            if (game.Board.fields[i] == ChessField.Portal && other > i)
+                portals = " " + ChessBoardState.SquareName(i) + "-" + ChessBoardState.SquareName(other);
         }
 
-        return text +
+        return "<b>MAGIC SQUARES</b>\n" +
+            "<color=#8CE65A>Spring</color>  2 squares forward\n" +
+            "<color=#FF7A3D>Lava</color>  2 squares back\n" +
+            "<color=#C99BFF>Portal</color>" + portals + "\n" +
+            "<color=#8FE3FF>Ice</color>  frozen for 2 turns\n" +
             "<color=#7FF0FF>Crystal</color>  one more move\n" +
             "<color=#FFD447>Coin</color>  +" + ChessScoreScript.CoinPoints + " points";
     }

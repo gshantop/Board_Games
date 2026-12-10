@@ -411,7 +411,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 45
+  field of view: 35
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -438,7 +438,7 @@ Transform:
   m_GameObject: {fileID: 978333036}
   serializedVersion: 2
   m_LocalRotation: {x: 0.5075384, y: 0, z: 0, w: 0.8616292}
-  m_LocalPosition: {x: 0, y: 14, z: -6.6}
+  m_LocalPosition: {x: 0, y: 15.6, z: -7.68}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1655,7 +1655,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   designAspect: 1.7777778
-  designFieldOfView: 45
+  designFieldOfView: 35
 --- !u!114 &1896055960
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3626,7 +3626,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<b>Player</b>  WHITE\nCaptured +0   Coins 0   Crystals 0"
+  m_text: "<b>Player</b>  WHITE\nCaptured +0   Moves 0"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9fbfb72e1d783414c8bdef3692f20380, type: 2}
   m_sharedMaterial: {fileID: 5479805779897453701, guid: 9fbfb72e1d783414c8bdef3692f20380, type: 2}
@@ -3838,7 +3838,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<b>Computer</b>  BLACK\nCaptured +0   Coins 0   Crystals 0"
+  m_text: "<b>Computer</b>  BLACK\nCaptured +0   Moves 0"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9fbfb72e1d783414c8bdef3692f20380, type: 2}
   m_sharedMaterial: {fileID: 5479805779897453701, guid: 9fbfb72e1d783414c8bdef3692f20380, type: 2}
@@ -27431,7 +27431,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &704485070
 RectTransform:
   m_ObjectHideFlags: 0
@@ -27449,8 +27449,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 190, y: -405}
-  m_SizeDelta: {x: 340, y: 120}
+  m_AnchoredPosition: {x: 190, y: -480}
+  m_SizeDelta: {x: 340, y: 270}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1841590656
 CanvasRenderer:
@@ -27555,7 +27555,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "<b>BONUSES</b>\nCrystal  one more move\nCoin  +10 points"
+  m_text: "<b>MAGIC SQUARES</b>\nSpring  2 squares forward\nLava  2 squares back\nPortal  a4-h5\nIce  frozen for 2 turns\nCrystal  one more move\nCoin  +10 points"
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 9fbfb72e1d783414c8bdef3692f20380, type: 2}
   m_sharedMaterial: {fileID: 5479805779897453701, guid: 9fbfb72e1d783414c8bdef3692f20380, type: 2}
@@ -27941,13 +27941,14 @@ MonoBehaviour:
   spriteMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   modelScale: 0.85
   pieceBaseMaterial: {fileID: 2100000, guid: 3169230aed8a19d24855e477d5865301, type: 2}
-  whiteBaseColor: {r: 0.66, g: 0.63, b: 0.56, a: 1}
+  whiteBaseColor: {r: 0.54, g: 0.47, b: 0.36, a: 1}
   blackBaseColor: {r: 0.22, g: 0.18, b: 0.25, a: 1}
   whiteTint: {r: 1, g: 1, b: 1, a: 1}
   labelFont: {fileID: 11400000, guid: 9fbfb72e1d783414c8bdef3692f20380, type: 2}
-  whiteGraveyard: {x: -5.2, y: 0, z: -3.3}
-  blackGraveyard: {x: 5.2, y: 0, z: 3.3}
+  whiteGraveyard: {x: -5, y: 0, z: -3.3}
+  blackGraveyard: {x: 5, y: 0, z: 3.3}
   graveyardSpacing: 0.9
+  graveyardColumnSpacing: 0.7
   graveyardRowLength: 8
   magicSquares: 0
   botDepth: 2

@@ -3,12 +3,11 @@ using UnityEngine;
 // Score of one player after a chess game:
 //   + bonus for a win (or a smaller bonus for a draw)
 //   + points for every captured enemy piece (pawn 1, knight 3, bishop 3, rook 5, queen 9)
+//   - one point for every few seconds of playing time
+// Only when the magic squares are switched on (ChessGameManagerScript) - then the texts show them too:
 //   + points for every crystal and every lucky magic square (spring, portal forward)
 //   + points for every coin
 //   - points for every unlucky magic square (lava, ice, portal back)
-//   - one point for every few seconds of playing time
-// The magic squares are only on the board when they are switched on (ChessGameManagerScript),
-// then the texts also show them.
 public static class ChessScoreScript
 {
     public const int WinBonus = 100;
@@ -53,13 +52,14 @@ public static class ChessScoreScript
         string resultText = result == Result.Win ? "Win" : (result == Result.Draw ? "Draw" : "Loss");
 
         string text = resultText + " bonus: +" + ResultBonus(result) + "\n" +
-            "Captured pieces: " + stats.captures + "  (+" + stats.capturedValue * PointsPerCapturedValue + ")\n" +
-            (magicSquares ? "Lucky squares & crystals: " : "Crystals: ") +
-            stats.goodFields + "  (+" + stats.goodFields * GoodFieldPoints + ")\n" +
-            "Coins: " + stats.coins + "  (+" + stats.coins * CoinPoints + ")\n";
+            "Captured pieces: " + stats.captures + "  (+" + stats.capturedValue * PointsPerCapturedValue + ")\n";
 
         if (magicSquares)
-            text += "Lava & ice: " + stats.badFields + "  (-" + stats.badFields * BadFieldPenalty + ")\n";
+        {
+            text += "Lucky squares & crystals: " + stats.goodFields + "  (+" + stats.goodFields * GoodFieldPoints + ")\n" +
+                "Coins: " + stats.coins + "  (+" + stats.coins * CoinPoints + ")\n" +
+                "Lava & ice: " + stats.badFields + "  (-" + stats.badFields * BadFieldPenalty + ")\n";
+        }
 
         return text + "Moves: " + stats.moves + "   Time " + GameHudScript.FormatTime(seconds) + "  (-" + TimePenalty(seconds) + ")";
     }
@@ -68,11 +68,11 @@ public static class ChessScoreScript
     public static string Summary(string playerName, ChessPlayerStats stats, Result result, float seconds, bool magicSquares)
     {
         string text = "<b>" + playerName + "</b>: " + Calculate(stats, result, seconds) + "p  " +
-            "(captured +" + stats.capturedValue + ", coins " + stats.coins;
+            "(captured +" + stats.capturedValue;
 
         if (magicSquares)
-            return text + ", lucky " + stats.goodFields + ", unlucky " + stats.badFields + ")";
+            return text + ", coins " + stats.coins + ", lucky " + stats.goodFields + ", unlucky " + stats.badFields + ")";
 
-        return text + ", crystals " + stats.goodFields + ")";
+        return text + ", moves " + stats.moves + ")";
     }
 }

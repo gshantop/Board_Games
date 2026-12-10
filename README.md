@@ -9,8 +9,8 @@ Spēlētājs izvēlas vienu no 7 animētiem tēliem, ievada vārdu un pēc tam i
 - **Cirks** – sacensība ar datora spēlētājiem: pirmais, kurš aizlec līdz laukumam **FINISH**, uzvar.
   Ceļā ir labie laukumi, kas palīdz, un kaitīgie laukumi, kas traucē.
 - **Šahs** – šahs pēc visiem noteikumiem: izvēlētais tēls ir baltais karalis, visas pārējās figūras ir vienkāršas 3D šaha figūras.
-  Galdiņš ir parasts melnbalts, uz tā ir monētas (+10 punkti) un kristāli (vēl viens gājiens). Maģiskos laukumus,
-  kas spēli paātrina (atspere) vai palēnina (lava, ledus), var ieslēgt inspektorā (**Magic Squares**).
+  Pēc noklusējuma tas ir parasts šahs uz melnbalta galdiņa bez bonusiem. Maģiskos laukumus un bonusus, kas spēli
+  paātrina (atspere, kristāls) vai palēnina (lava, ledus), var ieslēgt inspektorā (**Magic Squares**).
 
 Šaha aina, spēles izvēles izvēlne un atsevišķās sasniegumu tabulas ir izstrādātas zarā **`chess`**.
 
@@ -30,7 +30,7 @@ Spēlētājs izvēlas vienu no 7 animētiem tēliem, ievada vārdu un pēc tam i
 | **Circus** | Pati spēle: cirka arēna ūdenī – kvadrātveida trase no 36 laukumiem uz smilšu arēnas ar sarkanbaltu malu un stabiņiem stūros, portāli un monētas uz laukuma, 3D kauliņš ar fiziku uz pjedestāla arēnas vidū, 2D tēli 3D pasaulē (2.5D). |
 <img width="1107" height="557" alt="image" src="https://github.com/user-attachments/assets/a9a27ab1-adc9-403e-908a-04df02de0fa2" />
 
-| **Chess** | Šaha spēle uz tās pašas cirka arēnas ūdenī: melnbalts 8×8 galdiņš no balta un melna marmora laukumiem ar koka rāmi, burtiem a–h, cipariem 1–8 un stabiņiem stūros; baltais karalis ir izvēlētais 2D tēls 3D pasaulē (2.5D) ar kroni virs galvas, pārējās figūras ir vienkāršas 3D šaha figūras; monētas un kristāli (un maģiskie laukumi ar kustīgām ikonām, ja tie ieslēgti); ekrāna malās spēlētāji, bonusu leģenda un pēdējie gājieni. |
+| **Chess** | Šaha spēle uz tās pašas cirka arēnas ūdenī: melnbalts 8×8 galdiņš no balta un melna marmora laukumiem ar koka rāmi, burtiem a–h, cipariem 1–8 un stabiņiem stūros; baltais karalis ir izvēlētais 2D tēls 3D pasaulē (2.5D) ar kroni virs galvas, pārējās figūras ir vienkāršas 3D šaha figūras (baltās – gaiša koka krāsā); galdiņš aizņem lielāko ekrāna daļu; ekrāna malās spēlētāji un pēdējie gājieni; maģiskie laukumi ar kustīgām ikonām, monētas, kristāli un to leģenda – tikai, ja tie ieslēgti. |
 
 ## Spēles izvēle
 
@@ -103,8 +103,8 @@ pieliktu matu. Gājiens nav atļauts, ja pēc tā (kopā ar maģiskā laukuma ef
 **Režīmi:**
 
 - **Pret datoru** – tu spēlē ar baltajiem, dators ar melnajiem. Dators izmēģina savus gājienus un pretinieka
-  atbildes uz galdiņa kopijām (minimax ar alfa-beta nogriešanu); kopijās darbojas arī kristāli un monētas
-  (un maģiskie laukumi, ja tie ieslēgti), tāpēc dators zina, ka kristāls dod vēl vienu gājienu un lava atgrūž atpakaļ. Datora vārds tiek izvēlēts nejauši.
+  atbildes uz galdiņa kopijām (minimax ar alfa-beta nogriešanu); kopijās darbojas arī maģiskie laukumi, kristāli un
+  monētas (ja tie ieslēgti), tāpēc dators zina, ka kristāls dod vēl vienu gājienu un lava atgrūž atpakaļ. Datora vārds tiek izvēlēts nejauši.
 - **2 spēlētāji** – abi spēlē pie viena datora pēc kārtas: baltos – spēlētājs ar ievadīto vārdu, melnos – "Player 2".
   Sasniegumu tabulā tiek ierakstīti abu spēlētāju rezultāti.
 
@@ -113,7 +113,7 @@ pieliktu matu. Gājiens nav atļauts, ja pēc tā (kopā ar maģiskā laukuma ef
 | Figūra | Izskats |
 |--------|---------|
 | Baltais karalis | tēls, kuru izvēlējies galvenajā izvēlnē: animēts 2D tēls uz apaļas pamatnes ar kroni virs galvas |
-| Visas pārējās figūras (arī melnais karalis) | vienkāršas 3D šaha figūras – ziloņkaula krāsā (baltie) vai tumšas (melnie) |
+| Visas pārējās figūras (arī melnais karalis) | vienkāršas 3D šaha figūras – gaiša koka krāsā (baltie, lai tie labi izceltos uz baltajiem laukumiem) vai tumšas (melnie) |
 
 3D figūras ir saliktas no Unity pamatformām (cilindri, lodes, kubi, kapsulas) skriptā `ChessPieceModels.cs`:
 
@@ -135,9 +135,10 @@ Visām figūrām ir vienāda apaļa pamatne. Nosistās figūras aizlido uz galdi
 - **Klikšķis uz atzīmētā laukuma** – gājiens. Klikšķis uz citas savas figūras izvēlas to.
 - **Labā peles poga** – atceļ izvēli. **ESC** vai **PAUSE** – pauze.
 - **Kursors** mainās virs figūras, ar kuru var iet, virs laukuma, kur var iet, un virs figūras, kuru var nosist.
-  Uzbraucot uz monētas, kristāla, maģiskā laukuma vai sasalušas figūras, augšā parādās paskaidrojums.
+  Ja maģiskie laukumi ir ieslēgti, uzbraucot uz monētas, kristāla, maģiskā laukuma vai sasalušas figūras, augšā parādās paskaidrojums.
   Laukums zem peles kļūst gaišāks.
-- Pēdējā gājiena laukumi ir iekrāsoti, karalis šahā mirgo sarkans, zvaigzne virs karaļa rāda, kuram ir gājiens.
+- Pēdējā gājiena laukumi ir iekrāsoti, karalis šahā mirgo sarkans. Kad ir balto gājiens, virs baltā karaļa (tava tēla)
+  lidinās zvaigzne; kuram ir gājiens, rāda arī uzraksts ekrāna augšā un iekrāsotā spēlētāja rinda.
 
 ### Animācijas
 
@@ -158,28 +159,28 @@ Visām figūrām ir vienāda apaļa pamatne. Nosistās figūras aizlido uz galdi
 
 Atsperes, lavas, portāla un ledus animācijas ir redzamas tikai tad, ja maģiskie laukumi ir ieslēgti.
 
-Galdiņa laukumi iespiežas, kad uz tiem nolec figūra, monētas griežas, kristāli mirdz un, kad tos paņem, aizlido;
-maģisko laukumu ikonas kustas (atspere lēkā, portāls griežas, lava pulsē, ledus mirgo).
+Galdiņa laukumi iespiežas, kad uz tiem nolec figūra. Ar maģiskajiem laukumiem monētas griežas, kristāli mirdz un, kad
+tos paņem, aizlido; maģisko laukumu ikonas kustas (atspere lēkā, portāls griežas, lava pulsē, ledus mirgo).
 
-### Galdiņš, bonusi un maģiskie laukumi
+### Galdiņš, maģiskie laukumi un bonusi
 
-Galdiņš ir parasts melnbalts – balti un melni marmora laukumi. Uz tā vienmēr ir bonusi:
+Galdiņš ir parasts melnbalts – balti un melni marmora laukumi – un uz tā nav bonusu: spēlē parastu šahu.
+Kamera skatās uz galdiņu slīpi no augšas (61°) ar šauru skata leņķi (35°), tāpēc galdiņš aizņem lielāko ekrāna daļu,
+bet augšējā rinda paliek zem uzraksta par gājienu. Uz šaurākiem ekrāniem (4:3, 16:10) `CameraFitScript` kameras
+leņķi palielina, lai galdiņš netiktu nogriezts.
 
-| Bonuss | Kur | Efekts |
-|--------|-----|--------|
-| **Kristāls** | g4, b5 | paātrina spēli: spēlētājs uzreiz izdara vēl vienu gājienu (ja gājiens nepieteica šahu) |
-| **Monēta** | e4, d5, b3, g6 | +10 punkti tam, kurš to paņem |
-
-**Maģiskie laukumi** pēc noklusējuma ir izslēgti. Tos var ieslēgt Unity inspektorā: ainā **Chess** objekta
+**Maģiskie laukumi un bonusi** pēc noklusējuma ir izslēgti. Tos var ieslēgt Unity inspektorā: ainā **Chess** objekta
 `ScriptHolder` komponentē **Chess Game Manager Script** jāatzīmē **Magic Squares**. Tad uz galdiņa parādās
-krāsaini laukumi, kas spēli paātrina vai palēnina (un leģendā – to apraksts):
+krāsaini laukumi, kristāli un monētas, kas spēli paātrina vai palēnina, un ekrāna kreisajā pusē – to leģenda:
 
-| Laukums | Kur | Efekts |
-|---------|-----|--------|
+| Laukums / bonuss | Kur | Efekts |
+|------------------|-----|--------|
 | **Atspere** (zāle) | c4, f5 | labais: figūra uzreiz aizlec 2 laukumus uz priekšu (pāri figūrām); ja tur ir aizņemts – 1 laukumu, ja arī tur – paliek |
 | **Lava** | f4, c5 | kaitīgais: figūru atgrūž līdz 2 laukumiem atpakaļ (līdz pirmajam aizņemtajam laukumam); bandinieku neatgrūž uz pirmo rindu |
 | **Portāls** (violets) | a4 ↔ h5 | figūra pārceļas uz otru portālu, ja tas ir brīvs; uz priekšu – labais, atpakaļ – kaitīgais |
 | **Ledus** | d3, e6 | kaitīgais: figūra sasalst un nevar iet 2 sava spēlētāja gājienus (bet joprojām apdraud laukumus un var pieteikt šahu); karalis nesasalst |
+| **Kristāls** | g4, b5 | paātrina spēli: spēlētājs uzreiz izdara vēl vienu gājienu (ja gājiens nepieteica šahu) |
+| **Monēta** | e4, d5, b3, g6 | +10 punkti tam, kurš to paņem |
 
 Maģiskais laukums darbojas tai figūrai, kura beidz gājienu uz tā (rokādē laukumi nedarbojas), un tikai vienu reizi
 gājienā: ja atspere aizsūta figūru uz lavu, lava vairs nedarbojas. Bandinieks, kuru atspere aizsūta uz pēdējo rindu,
@@ -191,10 +192,12 @@ tāpēc abiem spēlētājiem ir vienādas iespējas.
 ```
 punkti = 100 par uzvaru (40 par neizšķirtu)
        + 5 × nosisto figūru vērtība (bandinieks 1, zirdziņš 3, laidnis 3, tornis 5, dāma 9)
+       − 1 par katrām 10 spēles sekundēm
+
+tikai ar maģiskajiem laukumiem vēl:
        + 15 par katru kristālu un labo laukumu (atspere, portāls uz priekšu)
        + 10 par katru monētu
-       − 10 par katru kaitīgo laukumu (lava, ledus, portāls atpakaļ – tikai ar maģiskajiem laukumiem)
-       − 1 par katrām 10 spēles sekundēm
+       − 10 par katru kaitīgo laukumu (lava, ledus, portāls atpakaļ)
 ```
 
 Punkti nevar būt mazāki par 0, pauzes laiks netiek skaitīts. Spēles beigu logā redzams, no kā sastāv punkti.
@@ -284,7 +287,7 @@ to, ko noteikumi izlēma (`ChessMoveResult`), tāpēc noteikumus var pārbaudīt
 ## Testi
 
 `Tests/ChessRulesTests.cs` – 33 automātiskie testi šaha noteikumiem: gājienu skaits pazīstamās pozīcijās (*perft*),
-mats, pats, pārvēršanās, sišana garāmejot, rokāde, neizšķirti, melnbaltais galdiņš bez maģiskajiem laukumiem,
+mats, pats, pārvēršanās, sišana garāmejot, rokāde, neizšķirti, parastais galdiņš bez maģiskajiem laukumiem un bonusiem,
 katrs maģiskais laukums, kristāli un monētas,
 statistika, datora gājieni un pilnas datora pret datoru spēles. Palaišana (vajag Mono: `mcs` un `mono`):
 

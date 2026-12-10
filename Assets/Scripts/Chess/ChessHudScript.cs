@@ -4,7 +4,8 @@ using UnityEngine;
 using UnityEngine.UI;
 
 // Texts on the screen during the chess game: whose turn it is, a hint, the time,
-// both players, the last moves, the magic squares legend and short messages
+// both players, the last moves, the magic squares legend (only when they are switched on)
+// and short messages
 public class ChessHudScript : MonoBehaviour
 {
     public TMP_Text turnText;
@@ -35,6 +36,8 @@ public class ChessHudScript : MonoBehaviour
     string[] names = { "White", "Black" };
     bool[] humans = { true, false };
     bool twoHumans;
+    // Coins and crystals are only counted when the magic squares are switched on
+    bool bonuses;
     readonly List<string> moveLines = new List<string>();
 
     float messageTimer;
@@ -56,16 +59,18 @@ public class ChessHudScript : MonoBehaviour
             movesText.text = MovesTitle;
     }
 
-    public void SetPlayers(string whiteName, string blackName, bool whiteHuman, bool blackHuman)
+    public void SetPlayers(string whiteName, string blackName, bool whiteHuman, bool blackHuman, bool withBonuses)
     {
         names[0] = whiteName;
         names[1] = blackName;
         humans[0] = whiteHuman;
         humans[1] = blackHuman;
         twoHumans = whiteHuman && blackHuman;
+        bonuses = withBonuses;
     }
 
-    // The rows of both players: name, color, captured pieces, coins and crystals
+    // The rows of both players: name, color, captured pieces and moves
+    // (and the coins and crystals, when the magic squares are switched on)
     public void RefreshPlayers(ChessGame game, ChessSide current, bool gameOver)
     {
         for (int i = 0; i < 2 && i < playerRowTexts.Length; i++)
@@ -78,7 +83,11 @@ public class ChessHudScript : MonoBehaviour
                 who += " (computer)";
 
             string text = "<b>" + who + "</b>  " + (i == 0 ? "WHITE" : "BLACK") + "\n" +
-                "Captured +" + stats.capturedValue + "   Coins " + stats.coins + "   Crystals " + stats.crystals;
+                "Captured +" + stats.capturedValue;
+            if (bonuses)
+                text += "   Coins " + stats.coins + "   Crystals " + stats.crystals;
+            else
+                text += "   Moves " + stats.moves;
 
             playerRowTexts[i].text = text;
 
@@ -100,18 +109,26 @@ public class ChessHudScript : MonoBehaviour
             hintText.text = hint;
     }
 
-    // The legend panel is made just as high as its text (its top side stays where it is),
-    // because the text is shorter when the magic squares are switched off
+    // The legend panel is made just as high as its text (its top side stays where it is).
+    // An empty text hides the whole panel (plain chess has no magic squares to explain).
     public void ShowLegend(string text)
     {
         if (legendText == null)
             return;
 
-        legendText.text = text;
-
         RectTransform panel = legendText.transform.parent as RectTransform;
+        bool show = text != "";
+        if (panel != null)
+            panel.gameObject.SetActive(show);
+        else
+            legendText.gameObject.SetActive(show);
+
+        legendText.text = text;
+        if (!show || panel == null)
+            return;
+
         float textHeight = legendText.preferredHeight;
-        if (panel == null || textHeight <= 0f)
+        if (textHeight <= 0f)
             return;
 
         // The text is smaller than the panel by -sizeDelta.y (the empty space above and below it)

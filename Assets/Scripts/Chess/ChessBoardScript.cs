@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// The chess board in the scene: 64 squares, magic squares, coins and crystals,
-// highlights of the moves and the conversion between square numbers
+// The chess board in the scene: 64 squares (and the magic squares, coins and crystals,
+// when they are switched on), highlights of the moves and the conversion between square numbers
 // (0 = a1 ... 63 = h8) and positions in the world.
 // White starts at the side of the camera, Black at the far side.
 public class ChessBoardScript : MonoBehaviour
