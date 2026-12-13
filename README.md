@@ -165,9 +165,11 @@ tos paņem, aizlido; maģisko laukumu ikonas kustas (atspere lēkā, portāls gr
 ### Galdiņš, maģiskie laukumi un bonusi
 
 Galdiņš ir parasts melnbalts – balti un melni marmora laukumi – un uz tā nav bonusu: spēlē parastu šahu.
-Kamera skatās uz galdiņu slīpi no augšas (61°) ar šauru skata leņķi (35°), tāpēc galdiņš aizņem lielāko ekrāna daļu,
-bet augšējā rinda paliek zem uzraksta par gājienu. Uz šaurākiem ekrāniem (4:3, 16:10) `CameraFitScript` kameras
-leņķi palielina, lai galdiņš netiktu nogriezts.
+Kamera skatās uz galdiņu slīpi (44° pret galdiņu) ar šauru skata leņķi (30°): figūras redzamas no sāniem, tāpēc
+pēc formas var saprast, kura ir kura (torņa zobi, zirga galva, dāmas kronis, karaļa krusts), un galdiņš aizņem
+lielāko ekrāna daļu, bet augšējā rinda paliek zem uzraksta par gājienu. Pēdējo gājienu panelis labajā pusē ir neliels
+(7 pēdējie gājieni), lai nosistās figūras galdiņa malā nepaslēptos zem tā. Uz šaurākiem ekrāniem (4:3, 16:10)
+`CameraFitScript` kameras leņķi palielina, lai galdiņš netiktu nogriezts.
 
 **Maģiskie laukumi un bonusi** pēc noklusējuma ir izslēgti. Tos var ieslēgt Unity inspektorā: ainā **Chess** objekta
 `ScriptHolder` komponentē **Chess Game Manager Script** jāatzīmē **Magic Squares**. Tad uz galdiņa parādās

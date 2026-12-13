@@ -32,7 +32,7 @@ public class ChessGameManagerScript : MonoBehaviour
     public Sprite kingBadge;
     public Material spriteMaterial;
     // Size of the simple 3D pieces (1 = the sizes in ChessPieceModels)
-    public float modelScale = 0.85f;
+    public float modelScale = 0.95f;
     // The material of the 3D pieces and of the round base under the king
     public Material pieceBaseMaterial;
     // Light wood, not pure white: the light of the scene is bright and the light squares are white marble,

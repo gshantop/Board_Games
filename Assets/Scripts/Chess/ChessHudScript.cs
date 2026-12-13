@@ -25,7 +25,8 @@ public class ChessHudScript : MonoBehaviour
     public Color currentRowColor = new Color(0.45f, 0.75f, 0.15f, 1f);
 
     public TMP_Text movesText;
-    public int movesShown = 9;
+    // How many of the last moves fit in the panel (the panel is small, so it does not cover the board)
+    public int movesShown = 7;
     public TMP_Text legendText;
 
     public Color whiteMoveColor = new Color(1f, 1f, 1f);

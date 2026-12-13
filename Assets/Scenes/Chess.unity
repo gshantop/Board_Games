@@ -411,7 +411,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 35
+  field of view: 30
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -437,13 +437,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 978333036}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.5075384, y: 0, z: 0, w: 0.8616292}
-  m_LocalPosition: {x: 0, y: 15.6, z: -7.68}
+  m_LocalRotation: {x: 0.3746066, y: 0, z: 0, w: 0.9271839}
+  m_LocalPosition: {x: 0, y: 12.63, z: -11.92}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 61, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 44, y: 0, z: 0}
 --- !u!114 &978333040
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1655,7 +1655,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   designAspect: 1.7777778
-  designFieldOfView: 35
+  designFieldOfView: 30
 --- !u!114 &1896055960
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27661,8 +27661,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -180, y: -330}
-  m_SizeDelta: {x: 330, y: 380}
+  m_AnchoredPosition: {x: -160, y: -240}
+  m_SizeDelta: {x: 280, y: 280}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1764565053
 CanvasRenderer:
@@ -27903,7 +27903,7 @@ MonoBehaviour:
   rowColor: {r: 0.24, g: 0.2, b: 0.1, a: 0.85}
   currentRowColor: {r: 0.45, g: 0.75, b: 0.15, a: 1}
   movesText: {fileID: 1204348845}
-  movesShown: 9
+  movesShown: 7
   legendText: {fileID: 415038578}
   whiteMoveColor: {r: 1, g: 1, b: 1, a: 1}
   blackMoveColor: {r: 1, g: 0.78, b: 0.45, a: 1}
@@ -27939,7 +27939,7 @@ MonoBehaviour:
   characterScale: 1.6
   kingBadge: {fileID: 21300000, guid: d276f742f16d387e701efa92f8790e3a, type: 3}
   spriteMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
-  modelScale: 0.85
+  modelScale: 0.95
   pieceBaseMaterial: {fileID: 2100000, guid: 3169230aed8a19d24855e477d5865301, type: 2}
   whiteBaseColor: {r: 0.54, g: 0.47, b: 0.36, a: 1}
   blackBaseColor: {r: 0.22, g: 0.18, b: 0.25, a: 1}
