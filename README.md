@@ -107,6 +107,10 @@ pieliktu matu. Gājiens nav atļauts, ja pēc tā (kopā ar maģiskā laukuma ef
   monētas (ja tie ieslēgti), tāpēc dators zina, ka kristāls dod vēl vienu gājienu un lava atgrūž atpakaļ. Datora vārds tiek izvēlēts nejauši.
 - **2 spēlētāji** – abi spēlē pie viena datora pēc kārtas: baltos – spēlētājs ar ievadīto vārdu, melnos – "Player 2".
   Sasniegumu tabulā tiek ierakstīti abu spēlētāju rezultāti.
+  Pēc katra gājiena **galdiņš pagriežas pret to spēlētāju, kuram ir gājiens**: kamera aiziet apkārt galdiņam
+  (1,2 sekundēs), tāpēc baltie galdiņu redz no balto puses, bet melnie – no melno puses, un savas figūras
+  vienmēr ir tuvāk. Burti a–h un cipari 1–8 uz rāmja pāriet uz spēlētāja pusi, lai tos varētu izlasīt.
+  Pret datoru kamera vienmēr paliek balto pusē.
 
 ### Figūras
 
@@ -138,7 +142,9 @@ Visām figūrām ir vienāda apaļa pamatne. Nosistās figūras aizlido uz galdi
   Ja maģiskie laukumi ir ieslēgti, uzbraucot uz monētas, kristāla, maģiskā laukuma vai sasalušas figūras, augšā parādās paskaidrojums.
   Laukums zem peles kļūst gaišāks.
 - Pēdējā gājiena laukumi ir iekrāsoti, karalis šahā mirgo sarkans. Kad ir balto gājiens, virs baltā karaļa (tava tēla)
-  lidinās zvaigzne; kuram ir gājiens, rāda arī uzraksts ekrāna augšā un iekrāsotā spēlētāja rinda.
+  lidinās zvaigzne (divu spēlētāju spēlē, kad galdiņš pagriezts pret melnajiem, tā lidinās virs melnā karaļa);
+  kuram ir gājiens, rāda arī uzraksts ekrāna augšā un iekrāsotā spēlētāja rinda.
+- Kamēr galdiņš griežas, klikšķi netiek pieņemti; pauzes laikā griešanās apstājas.
 
 ### Animācijas
 
@@ -170,6 +176,13 @@ pēc formas var saprast, kura ir kura (torņa zobi, zirga galva, dāmas kronis, 
 lielāko ekrāna daļu, bet augšējā rinda paliek zem uzraksta par gājienu. Pēdējo gājienu panelis labajā pusē ir neliels
 (7 pēdējie gājieni), lai nosistās figūras galdiņa malā nepaslēptos zem tā. Uz šaurākiem ekrāniem (4:3, 16:10)
 `CameraFitScript` kameras leņķi palielina, lai galdiņš netiktu nogriezts.
+
+**Galdiņa pagriešana divu spēlētāju spēlē.** Kamera ir objekta `CameraPivot` bērns; šis objekts stāv galdiņa vidū
+un divu spēlētāju spēlē pēc katra gājiena pagriežas par pusapli (`ChessCameraScript`): lēni sākumā un beigās,
+ātrāk vidū, vienmēr uz to pašu pusi – it kā ejot apkārt galdam. Griežas tikai `CameraPivot`, bet kamera savā vietā
+tajā nemainās, tāpēc kameras trīcēšana un `CameraFitScript` strādā tāpat kā iepriekš. Griešanās ātrums ņem vērā
+iestatījumu MOVE SPEED. Pagriešanu var izslēgt: ainā **Chess** objekta `ScriptHolder` komponentē
+**Chess Game Manager Script** jānoņem atzīme **Turn Board For Two Players**.
 
 **Maģiskie laukumi un bonusi** pēc noklusējuma ir izslēgti. Tos var ieslēgt Unity inspektorā: ainā **Chess** objekta
 `ScriptHolder` komponentē **Chess Game Manager Script** jāatzīmē **Magic Squares**. Tad uz galdiņa parādās
@@ -277,8 +290,9 @@ portāls un monēta.
 | `ChessBoardState.cs` | galdiņa stāvoklis un visi noteikumi (atļautie gājieni, šahs, rokāde, maģiskie laukumi) – bez Unity |
 | `ChessGame.cs` | spēles gaita: gājienu vēsture, statistika, mats, pats un neizšķirts |
 | `ChessBot.cs` | datora spēlētājs (minimax ar alfa-beta nogriešanu) |
-| `ChessGameManagerScript.cs` | klikšķi, datora gājieni, animāciju secība, ziņas un spēles beigas |
-| `ChessBoardScript.cs`, `ChessSquareScript.cs`, `ChessItemScript.cs` | galdiņš, laukumi (izgaismojums, ikonas, marķieri), monētas un kristāli |
+| `ChessGameManagerScript.cs` | klikšķi, datora gājieni, animāciju secība, ziņas, galdiņa pagriešana divu spēlētāju spēlē un spēles beigas |
+| `ChessCameraScript.cs` | kamera galdiņa vidū: divu spēlētāju spēlē aiziet apkārt galdiņam pie tā spēlētāja, kuram ir gājiens |
+| `ChessBoardScript.cs`, `ChessSquareScript.cs`, `ChessItemScript.cs` | galdiņš, laukumi (izgaismojums, ikonas, marķieri), burti un cipari uz rāmja (pagriežas pret spēlētāju), monētas un kristāli |
 | `ChessPieceScript.cs` | viena figūra (baltais karalis – izvēlētais tēls, pārējās – 3D figūras): iešana, lēcieni, atgrūšana, teleportācija, sasalšana, nosišana, pārvēršanās |
 | `ChessPieceModels.cs` | vienkāršās 3D figūras no Unity pamatformām: bandinieks, zirdziņš, laidnis, tornis, dāma, karalis |
 | `ChessHudScript.cs`, `ChessScoreScript.cs` | teksti uz ekrāna un punktu aprēķins |
@@ -298,6 +312,14 @@ sh Tests/run_tests.sh
 ```
 
 Rezultāts: `Passed: 33   Failed: 0`. Testi atrodas ārpus mapes `Assets`, tāpēc Unity tos nekompilē.
+
+Galdiņa pagriešanu pārbauda ar roku (Play režīmā, izvēlne → CHESS 2 spēlētājiem):
+
+1. Pēc balto gājiena kamera aiziet apkārt galdiņam, melnās figūras ir tuvāk, burti un cipari ir lasāmi, zvaigzne ir virs melnā karaļa.
+2. Pēc melno gājiena kamera atgriežas balto pusē (turpina griezties uz to pašu pusi).
+3. Kamēr galdiņš griežas, klikšķis uz figūras neko nedara; ar ESC pauze aptur griešanos, CONTINUE to turpina.
+4. MOVE SPEED 2x – griešanās ir divreiz ātrāka; pēc sitiena kamera nodreb un paliek savā vietā.
+5. Spēlē pret datoru kamera negriežas.
 
 ## Palaišana un būvēšana
 

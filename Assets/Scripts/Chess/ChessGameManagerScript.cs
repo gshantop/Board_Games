@@ -6,6 +6,7 @@ using UnityEngine.EventSystems;
 
 // Runs the chess game: creates the pieces, takes the clicks of the players,
 // lets the computer play, shows every move with animations and ends the game.
+// In a game of two players it also turns the board to the player whose turn it is.
 // The rules themselves are in ChessGame and ChessBoardState (they do not use Unity),
 // this script only shows what the rules decided.
 public class ChessGameManagerScript : MonoBehaviour
@@ -19,6 +20,8 @@ public class ChessGameManagerScript : MonoBehaviour
     public TurnMarkerScript turnMarker;
     public ConfettiScript confetti;
     public CameraShakeScript cameraShake;
+    // The camera stands on this object in the middle of the board, it can go around the board
+    public ChessCameraScript boardCamera;
     // The pieces are created inside this object
     public Transform piecesParent;
 
@@ -57,6 +60,9 @@ public class ChessGameManagerScript : MonoBehaviour
     // Springs, lava, ice, portals, coins and crystals on the board (the squares that speed up or slow down the game).
     // Switched off: plain chess on a black and white board, without any bonuses
     public bool magicSquares = false;
+    // Two players on one computer: after every move the board turns to the player whose turn it is
+    // (the camera goes around the board), so each player sees the board from their own side
+    public bool turnBoardForTwoPlayers = true;
     // How many moves ahead the computer looks (2 = normal, 3 = hard)
     public int botDepth = 2;
     public float botThinkTime = 0.6f;
@@ -206,12 +212,17 @@ public class ChessGameManagerScript : MonoBehaviour
             RefreshHud();
             ShowCheck();
 
-            // The star floats above the white king (the chosen character) when it is White's turn.
-            // The black king stands at the far side of the board: there the star would be under the turn banner.
+            // Two players on one computer: the board turns to the player whose turn it is
+            if (TurnsBoard())
+                yield return TurnBoardTo(side);
+
+            // The star floats above the king of the player whose turn it is, when this king stands at the near side:
+            // the white king (the chosen character) and, when the board is turned to Black, the black king.
+            // A king at the far side of the board would have the star under the turn banner.
             ChessPieceScript king = KingOf(side);
             if (turnMarker != null)
             {
-                bool showStar = side == ChessSide.White && king != null;
+                bool showStar = king != null && (side == ChessSide.White || TurnsBoard());
                 turnMarker.gameObject.SetActive(showStar);
                 if (showStar)
                     turnMarker.target = king.transform;
@@ -279,6 +290,28 @@ public class ChessGameManagerScript : MonoBehaviour
             cursor.DefaultCursor();
 
         yield return PlayMove(chosenMove);
+    }
+
+    // The board turns only in a game of two players (against the computer White always sits at the near side)
+    bool TurnsBoard()
+    {
+        return turnBoardForTwoPlayers && boardCamera != null && isHuman[0] && isHuman[1];
+    }
+
+    // The camera goes around the board to the side of the player whose turn it is
+    IEnumerator TurnBoardTo(ChessSide side)
+    {
+        if (boardCamera.Side == side)
+            yield break;
+
+        // The star of the last player goes away, the top of the screen already shows the next player
+        if (turnMarker != null)
+            turnMarker.gameObject.SetActive(false);
+        hud.ShowTurn(playerNames[(int)side] + " (" + SideName(side) + ")", "The board turns to your side");
+
+        // A short moment to see the last move, then the camera goes around the board
+        yield return new WaitForSeconds(0.35f);
+        yield return boardCamera.TurnTo(side, MoveSpeed());
     }
 
     // A magic crystal gave the same player one more move

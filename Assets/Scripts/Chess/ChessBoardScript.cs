@@ -4,7 +4,8 @@ using UnityEngine;
 // The chess board in the scene: 64 squares (and the magic squares, coins and crystals,
 // when they are switched on), highlights of the moves and the conversion between square numbers
 // (0 = a1 ... 63 = h8) and positions in the world.
-// White starts at the side of the camera, Black at the far side.
+// White starts at the side of the camera, Black at the far side
+// (in a game of two players the camera goes around the board to Black on Black's turn).
 public class ChessBoardScript : MonoBehaviour
 {
     public float squareSize = 1f;
@@ -41,6 +42,16 @@ public class ChessBoardScript : MonoBehaviour
     public float itemSize = 0.42f;
     public float itemHeight = 0.5f;
 
+    [Header("Letters a-h and numbers 1-8 on the frame")]
+    // They are written for the white side. When the camera looks from the black side
+    // (in a game of two players it goes around the board), they move to the other edges and turn round,
+    // so Black can read them too.
+    public Transform labels;
+
+    Vector3[] labelPositions;
+    Quaternion[] labelRotations;
+    bool labelsForBlack;
+
     ChessSquareScript[] squares = new ChessSquareScript[ChessBoardState.Size];
     ChessItemScript[] items = new ChessItemScript[ChessBoardState.Size];
 
@@ -65,6 +76,60 @@ public class ChessBoardScript : MonoBehaviour
                 Debug.LogWarning("Chess board: square " + ChessBoardState.SquareName(i) + " is missing");
             else
                 squares[i].marker = CreateFlatSprite("Marker_" + ChessBoardState.SquareName(i), null, i, 0.02f, 1f, false);
+        }
+
+        // The places of the labels for the white side
+        if (labels != null)
+        {
+            labelPositions = new Vector3[labels.childCount];
+            labelRotations = new Quaternion[labels.childCount];
+            for (int i = 0; i < labels.childCount; i++)
+            {
+                labelPositions[i] = labels.GetChild(i).localPosition;
+                labelRotations[i] = labels.GetChild(i).localRotation;
+            }
+        }
+    }
+
+    // ------------------------------------------------------------------ letters and numbers
+
+    void LateUpdate()
+    {
+        Camera cam = Camera.main;
+        if (cam == null || labels == null)
+            return;
+
+        // The camera looks from the black side when it looks towards the white side of the board
+        bool fromBlack = Vector3.Dot(cam.transform.forward, transform.forward) < 0f;
+        if (fromBlack != labelsForBlack)
+            TurnLabels(fromBlack);
+    }
+
+    // For Black the letters go from the near edge to the far edge, the numbers from the left edge
+    // to the right edge, and every label turns round, so it is not upside down
+    void TurnLabels(bool forBlack)
+    {
+        labelsForBlack = forBlack;
+
+        for (int i = 0; i < labels.childCount; i++)
+        {
+            Vector3 position = labelPositions[i];
+            Quaternion rotation = labelRotations[i];
+
+            if (forBlack)
+            {
+                // A letter lies at the near edge (z is bigger than x), a number at the left edge
+                if (Mathf.Abs(position.z) > Mathf.Abs(position.x))
+                    position.z = -position.z;
+                else
+                    position.x = -position.x;
+
+                rotation = Quaternion.Euler(0f, 180f, 0f) * rotation;
+            }
+
+            Transform label = labels.GetChild(i);
+            label.localPosition = position;
+            label.localRotation = rotation;
         }
     }
 

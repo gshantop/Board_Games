@@ -442,7 +442,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 0}
+  m_Father: {fileID: 1673429661}
   m_LocalEulerAnglesHint: {x: 44, y: 0, z: 0}
 --- !u!114 &978333040
 MonoBehaviour:
@@ -27875,6 +27875,7 @@ MonoBehaviour:
   iconSize: 0.75
   itemSize: 0.42
   itemHeight: 0.5
+  labels: {fileID: 930044102}
 --- !u!114 &678638039
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -27927,6 +27928,7 @@ MonoBehaviour:
   turnMarker: {fileID: 1824707998}
   confetti: {fileID: 2048835187}
   cameraShake: {fileID: 1041745930}
+  boardCamera: {fileID: 121838114}
   piecesParent: {fileID: 582626760}
   characterPrefabs:
   - {fileID: 1550127009590058467, guid: 40349e908ac205645b4748881e9aeab9, type: 3}
@@ -27951,6 +27953,7 @@ MonoBehaviour:
   graveyardColumnSpacing: 0.7
   graveyardRowLength: 8
   magicSquares: 0
+  turnBoardForTwoPlayers: 1
   botDepth: 2
   botThinkTime: 0.6
   stepDuration: 0.3
@@ -27958,11 +27961,57 @@ MonoBehaviour:
   goodMessageColor: {r: 0.55, g: 1, b: 0.35, a: 1}
   badMessageColor: {r: 1, g: 0.4, b: 0.3, a: 1}
   iceMessageColor: {r: 0.6, g: 0.9, b: 1, a: 1}
+--- !u!1 &994684355
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1673429661}
+  - component: {fileID: 121838114}
+  m_Layer: 0
+  m_Name: CameraPivot
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1673429661
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 994684355}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 978333039}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &121838114
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 994684355}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ff33d6017ea4fc18074a57f39f316e0, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  turnDuration: 1.2
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
-  - {fileID: 978333039}
+  - {fileID: 1673429661}
   - {fileID: 315168496}
   - {fileID: 2080000012}
   - {fileID: 2080000017}
