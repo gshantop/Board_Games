@@ -107,6 +107,3 @@ InitTestScene*.unity*
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
-
-# Compiled chess rule tests (Tests/run_tests.sh)
-/Tests/bin/
