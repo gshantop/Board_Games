@@ -9,6 +9,7 @@ Spēlētājs izvēlas vienu no 7 animētiem tēliem, ievada vārdu un pēc tam i
 - **Cirks** – sacensība ar datora spēlētājiem: pirmais, kurš aizlec līdz laukumam **FINISH**, uzvar.
   Ceļā ir labie laukumi, kas palīdz, un kaitīgie laukumi, kas traucē.
 - **Šahs** – šahs pēc visiem noteikumiem: izvēlētais tēls ir baltais karalis, visas pārējās figūras ir vienkāršas 3D šaha figūras.
+  Divu spēlētāju spēlē arī otrais spēlētājs ievada savu vārdu un izvēlas tēlu – tas ir melnais karalis.
   Pēc noklusējuma tas ir parasts šahs uz melnbalta galdiņa bez bonusiem. Maģiskos laukumus un bonusus, kas spēli
   paātrina (atspere, kristāls) vai palēnina (lava, ledus), var ieslēgt inspektorā (**Magic Squares**).
 
@@ -18,7 +19,7 @@ Spēlētājs izvēlas vienu no 7 animētiem tēliem, ievada vārdu un pēc tam i
 
 | Aina | Saturs |
 |------|--------|
-| **MainMenu** | Sākuma ekrāns ar pogām START / SETTINGS / LEADERBOARD / EXIT, tēla izvēle (7 tēli), vārda ievade, spēlētāju skaita izvēle (2–4), pēc tam **spēles izvēle**: CIRCUS / CHESS pret datoru / CHESS 2 spēlētājiem. Animēti mākoņi un konfektes, kratāms kauliņš. |
+| **MainMenu** | Sākuma ekrāns ar pogām START / SETTINGS / LEADERBOARD / EXIT, tēla izvēle (7 tēli), vārda ievade, spēlētāju skaita izvēle (2–4), pēc tam **spēles izvēle**: CIRCUS / CHESS pret datoru / CHESS 2 spēlētājiem (tad arī otrā spēlētāja vārds un tēls). Animēti mākoņi un konfektes, kratāms kauliņš. |
 <img width="1103" height="557" alt="image" src="https://github.com/user-attachments/assets/6599ba03-980d-43ba-813a-9b5a8351b5d9" />
 
 | **Settings** | Iestatījumi (sk. zemāk). Atveras no galvenās izvēlnes vai no spēles pauzes loga. |
@@ -30,7 +31,7 @@ Spēlētājs izvēlas vienu no 7 animētiem tēliem, ievada vārdu un pēc tam i
 | **Circus** | Pati spēle: cirka arēna ūdenī – kvadrātveida trase no 36 laukumiem uz smilšu arēnas ar sarkanbaltu malu un stabiņiem stūros, portāli un monētas uz laukuma, 3D kauliņš ar fiziku uz pjedestāla arēnas vidū, 2D tēli 3D pasaulē (2.5D). |
 <img width="1107" height="557" alt="image" src="https://github.com/user-attachments/assets/a9a27ab1-adc9-403e-908a-04df02de0fa2" />
 
-| **Chess** | Šaha spēle uz tās pašas cirka arēnas ūdenī: melnbalts 8×8 galdiņš no balta un melna marmora laukumiem ar koka rāmi, burtiem a–h, cipariem 1–8 un stabiņiem stūros; baltais karalis ir izvēlētais 2D tēls 3D pasaulē (2.5D) ar kroni virs galvas, pārējās figūras ir vienkāršas 3D šaha figūras (baltās – gaiša koka krāsā); galdiņš aizņem lielāko ekrāna daļu; ekrāna malās spēlētāji un pēdējie gājieni; maģiskie laukumi ar kustīgām ikonām, monētas, kristāli un to leģenda – tikai, ja tie ieslēgti. |
+| **Chess** | Šaha spēle uz tās pašas cirka arēnas ūdenī: melnbalts 8×8 galdiņš no balta un melna marmora laukumiem ar koka rāmi, burtiem a–h, cipariem 1–8 un stabiņiem stūros; baltais karalis ir izvēlētais 2D tēls 3D pasaulē (2.5D) ar kroni virs galvas (divu spēlētāju spēlē arī melnais karalis ir otrā spēlētāja tēls), pārējās figūras ir vienkāršas 3D šaha figūras (baltās – gaiša koka krāsā); galdiņš aizņem lielāko ekrāna daļu; ekrāna malās spēlētāji un pēdējie gājieni; maģiskie laukumi ar kustīgām ikonām, monētas, kristāli un to leģenda – tikai, ja tie ieslēgti. |
 
 ## Spēles izvēle
 
@@ -41,11 +42,22 @@ Atveras jauna izvēlne ar virsrakstu `<vārds>, choose a game!`:
 |------|------------|
 | **CIRCUS** | atver ainu Circus (kauliņu spēle, 2–4 spēlētāji) |
 | **CHESS – against the computer** | atver ainu Chess: tu spēlē ar baltajiem pret datoru |
-| **CHESS – 2 players on one computer** | atver ainu Chess: divi spēlētāji pēc kārtas spēlē ar vienu peli |
+| **CHESS – 2 players on one computer** | vispirms otrais spēlētājs ievada vārdu un izvēlas tēlu (sk. zemāk), tad atver ainu Chess: divi spēlētāji pēc kārtas spēlē ar vienu peli |
 | **BACK** | atpakaļ uz tēla izvēli |
 
 Pogām ir tie paši kursori, skaņas (uzbraucot un noklikšķinot) un viegla šūpošanās kā galvenās izvēlnes pogām.
-Izvēlētais režīms tiek saglabāts `PlayerPrefs` (`ChessMode`: 0 – pret datoru, 1 – divi spēlētāji).
+**Otrais spēlētājs.** Pēc pogas **CHESS – 2 players on one computer** atveras tā pati tēlu izvēle, tikai virs tās ir
+uzraksts `Player 2 - the black king`, vārda laukā – `Player 2 name...`, un spēlētāju skaita izvēle ir paslēpta (tā ir
+tikai Cirkam). Otrais spēlētājs ievada savu vārdu un ar bultiņām izvēlas tēlu – tas būs melnais karalis:
+
+- pirmā spēlētāja tēls ar bultiņām tiek izlaists, tāpēc abi karaļi vienmēr ir dažādi;
+- vārdā jābūt vismaz 3 burtiem, un tas nedrīkst būt tāds pats kā pirmajam spēlētājam (arī "Anna" un "anna" ir
+  viens vārds) – citādi uzraksts parāda `Player 2 - the name needs 3 letters` vai `Player 2 - choose another name`;
+- **PLAY** atver šahu, **X** – atpakaļ uz spēles izvēli (pirmā spēlētāja vārds, tēls un spēlētāju skaits paliek);
+- nākamreiz tiek piedāvāts iepriekšējais otrais spēlētājs (vārds un tēls).
+
+Izvēlētais režīms tiek saglabāts `PlayerPrefs` (`ChessMode`: 0 – pret datoru, 1 – divi spēlētāji), otrā spēlētāja
+vārds un tēls – `Player2Name` un `Player2Character`.
 
 ## Cirks – spēles noteikumi
 
@@ -105,8 +117,9 @@ pieliktu matu. Gājiens nav atļauts, ja pēc tā (kopā ar maģiskā laukuma ef
 - **Pret datoru** – tu spēlē ar baltajiem, dators ar melnajiem. Dators izmēģina savus gājienus un pretinieka
   atbildes uz galdiņa kopijām (minimax ar alfa-beta nogriešanu); kopijās darbojas arī maģiskie laukumi, kristāli un
   monētas (ja tie ieslēgti), tāpēc dators zina, ka kristāls dod vēl vienu gājienu un lava atgrūž atpakaļ. Datora vārds tiek izvēlēts nejauši.
-- **2 spēlētāji** – abi spēlē pie viena datora pēc kārtas: baltos – spēlētājs ar ievadīto vārdu, melnos – "Player 2".
-  Sasniegumu tabulā tiek ierakstīti abu spēlētāju rezultāti.
+- **2 spēlētāji** – abi spēlē pie viena datora pēc kārtas: baltos – pirmais spēlētājs, melnos – otrais spēlētājs ar
+  savu vārdu; abi karaļi ir spēlētāju izvēlētie tēli. Sasniegumu tabulā tiek ierakstīti abu spēlētāju rezultāti
+  (katram ar sava tēla portretu).
   Pēc katra gājiena **galdiņš pagriežas pret to spēlētāju, kuram ir gājiens**: kamera aiziet apkārt galdiņam
   (1,2 sekundēs), tāpēc baltie galdiņu redz no balto puses, bet melnie – no melno puses, un savas figūras
   vienmēr ir tuvāk. Burti a–h un cipari 1–8 uz rāmja pāriet uz spēlētāja pusi, lai tos varētu izlasīt.
@@ -116,8 +129,12 @@ pieliktu matu. Gājiens nav atļauts, ja pēc tā (kopā ar maģiskā laukuma ef
 
 | Figūra | Izskats |
 |--------|---------|
-| Baltais karalis | tēls, kuru izvēlējies galvenajā izvēlnē: animēts 2D tēls uz apaļas pamatnes ar kroni virs galvas |
-| Visas pārējās figūras (arī melnais karalis) | vienkāršas 3D šaha figūras – gaiša koka krāsā (baltie, lai tie labi izceltos uz baltajiem laukumiem) vai tumšas (melnie) |
+| Baltais karalis | tēls, kuru izvēlējies galvenajā izvēlnē: animēts 2D tēls uz gaišas apaļas pamatnes ar gaišu ženkliņu (kronis) virs galvas |
+| Melnais karalis divu spēlētāju spēlē | otrā spēlētāja izvēlētais tēls: uz tumšas pamatnes ar tumšu ženkliņu (kronis) virs galvas |
+| Visas pārējās figūras (arī melnais karalis spēlē pret datoru) | vienkāršas 3D šaha figūras – gaiša koka krāsā (baltie, lai tie labi izceltos uz baltajiem laukumiem) vai tumšas (melnie) |
+
+Ženkliņš ar kroni vienmēr paliek redzams zem uzraksta par gājienu: ja karalis-tēls stāv galdiņa tālākajā malā,
+ženkliņš noslīd zemāk, uz galvas (`ChessPieceScript` → **Badge Screen Top**: ne augstāk par 80 % no ekrāna augstuma).
 
 3D figūras ir saliktas no Unity pamatformām (cilindri, lodes, kubi, kapsulas) skriptā `ChessPieceModels.cs`:
 
@@ -148,13 +165,13 @@ Visām figūrām ir vienāda apaļa pamatne. Nosistās figūras aizlido uz galdi
 
 ### Animācijas
 
-| Notikums | Baltais karalis (tēls) | 3D figūras |
-|----------|------------------------|------------|
+| Notikums | Karalis-tēls | 3D figūras |
+|----------|--------------|------------|
 | gājiens par 1–2 laukumiem | Walk | pagriežas uz gājiena pusi un iet ar maziem lēcieniem |
 | garāks gājiens (3 un vairāk laukumu) | Run | ātrāki lēcieni, figūra noliecas uz priekšu |
 | zirdziņš | – | lēciens pa loku pāri citām figūrām, gaisā figūra izstiepjas |
 | sitiens | Attack | uzbrucējs pieiet klāt un šūpojas uz priekšu; nosistā figūra nosarkst, griežas gaisā un aizlido uz galdiņa malu; konfeti, kamera nodreb |
-| šahs | karalis – Hurt | melnais karalis nosarkst, noliecas atpakaļ un trīc |
+| šahs | karalis – Hurt | 3D karalis nosarkst, noliecas atpakaļ un trīc |
 | rokāde | karalis aiziet (Walk) | tornis pārlec pāri karalim |
 | bandinieka pārvēršanās | – | figūra griežas, kļūst plāna un pārvēršas par dāmu |
 | atspere | lēciens uz priekšu | lēciens uz priekšu |
@@ -293,7 +310,7 @@ portāls un monēta.
 | `ChessGameManagerScript.cs` | klikšķi, datora gājieni, animāciju secība, ziņas, galdiņa pagriešana divu spēlētāju spēlē un spēles beigas |
 | `ChessCameraScript.cs` | kamera galdiņa vidū: divu spēlētāju spēlē aiziet apkārt galdiņam pie tā spēlētāja, kuram ir gājiens |
 | `ChessBoardScript.cs`, `ChessSquareScript.cs`, `ChessItemScript.cs` | galdiņš, laukumi (izgaismojums, ikonas, marķieri), burti un cipari uz rāmja (pagriežas pret spēlētāju), monētas un kristāli |
-| `ChessPieceScript.cs` | viena figūra (baltais karalis – izvēlētais tēls, pārējās – 3D figūras): iešana, lēcieni, atgrūšana, teleportācija, sasalšana, nosišana, pārvēršanās |
+| `ChessPieceScript.cs` | viena figūra (baltais karalis – izvēlētais tēls, divu spēlētāju spēlē arī melnais; pārējās – 3D figūras): iešana, lēcieni, atgrūšana, teleportācija, sasalšana, nosišana, pārvēršanās |
 | `ChessPieceModels.cs` | vienkāršās 3D figūras no Unity pamatformām: bandinieks, zirdziņš, laidnis, tornis, dāma, karalis |
 | `ChessHudScript.cs`, `ChessScoreScript.cs` | teksti uz ekrāna un punktu aprēķins |
 
@@ -320,6 +337,21 @@ Galdiņa pagriešanu pārbauda ar roku (Play režīmā, izvēlne → CHESS 2 sp�
 3. Kamēr galdiņš griežas, klikšķis uz figūras neko nedara; ar ESC pauze aptur griešanos, CONTINUE to turpina.
 4. MOVE SPEED 2x – griešanās ir divreiz ātrāka; pēc sitiena kamera nodreb un paliek savā vietā.
 5. Spēlē pret datoru kamera negriežas.
+
+Otrā spēlētāja izvēli pārbauda ar roku (Play režīmā, ainā MainMenu):
+
+1. START → vārds → PLAY → **CHESS – 2 players on one computer**: atveras tēlu izvēle ar uzrakstu
+   `Player 2 - the black king`, vārda laukā ir `Player 2 name...` (vai iepriekšējā otrā spēlētāja vārds),
+   spēlētāju skaita izvēle nav redzama.
+2. Ar bultiņām pa labi un pa kreisi pirmā spēlētāja tēls netiek parādīts.
+3. PLAY ar 1–2 burtiem → `Player 2 - the name needs 3 letters`; ar pirmā spēlētāja vārdu (arī ar citiem lielajiem
+   vai mazajiem burtiem) → `Player 2 - choose another name`; spēle nesākas.
+4. X → atpakaļ uz spēles izvēli; tad BACK → pirmā spēlētāja tēls, vārds un spēlētāju skaits ir tādi paši kā
+   iepriekš; X tēlu izvēlē → atpakaļ uz galveno izvēlni.
+5. Ar pareizu vārdu PLAY atver šahu: melnais karalis ir otrā spēlētāja tēls uz tumšas pamatnes ar tumšu ženkliņu,
+   otrā spēlētāja vārds ir spēlētāju sarakstā un uzrakstā par gājienu; pēc spēles abi spēlētāji ir sasniegumu
+   tabulā (CHESS) ar saviem tēliem.
+6. Pēc spēles atkal izvēloties CHESS 2 spēlētājiem, tiek piedāvāts tas pats otrais spēlētājs un tēls.
 
 ## Palaišana un būvēšana
 

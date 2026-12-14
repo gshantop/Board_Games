@@ -28,11 +28,13 @@ public class ChessGameManagerScript : MonoBehaviour
     [Header("Pieces")]
     // The same 7 characters as in the main menu:
     // 0 EvilMan, 1 FallenAngel1, 2 FallenAngel2, 3 Golem, 4 Orc, 5 Warrior1, 6 Warrior2
-    // The character chosen in the menu is the white king, all other pieces are simple 3D pieces
+    // The character chosen in the menu is the white king. In a game of two players the black king
+    // is the character of the second player. All other pieces are simple 3D pieces.
     public GameObject[] characterPrefabs;
     public float characterScale = 1.6f;
-    // The crown above the head of the white king
+    // The crown above the head of the white king (and of the black king in a game of two players)
     public Sprite kingBadge;
+    public Sprite blackKingBadge;
     public Material spriteMaterial;
     // Size of the simple 3D pieces (1 = the sizes in ChessPieceModels)
     public float modelScale = 0.95f;
@@ -43,7 +45,9 @@ public class ChessGameManagerScript : MonoBehaviour
     // on both colors of squares and is still clearly lighter than the black pieces.
     public Color whiteBaseColor = new Color(0.54f, 0.47f, 0.36f);
     public Color blackBaseColor = new Color(0.22f, 0.18f, 0.25f);
+    // The colors of the character pictures (white = the picture as it is)
     public Color whiteTint = Color.white;
+    public Color blackTint = Color.white;
     // The font of the "ICE 2" label above a frozen piece
     public TMP_FontAsset labelFont;
 
@@ -115,11 +119,13 @@ public class ChessGameManagerScript : MonoBehaviour
         isHuman[0] = true;
         isHuman[1] = twoPlayers;
         playerNames[0] = humanName;
-        playerNames[1] = twoPlayers ? "Player 2" : RandomBotName(humanName);
+        playerNames[1] = twoPlayers ? SecondPlayerName(humanName) : RandomBotName(humanName);
 
         // The character chosen in the main menu is the white king
         playerCharacters[0] = Mathf.Clamp(PlayerPrefs.GetInt("SelectedCharacter", 0), 0, characterPrefabs.Length - 1);
-        playerCharacters[1] = OtherCharacter(playerCharacters[0]);
+        // The second player chose the character of the black king in the main menu,
+        // the computer gets another character for its picture in the leaderboard
+        playerCharacters[1] = twoPlayers ? SecondPlayerCharacter() : OtherCharacter(playerCharacters[0]);
 
         game = ChessGame.CreateStandard(magicSquares);
         bot = new ChessBot(botDepth, Random.Range(0, 100000));
@@ -132,6 +138,24 @@ public class ChessGameManagerScript : MonoBehaviour
         RefreshHud();
 
         StartCoroutine(GameLoop());
+    }
+
+    // The name that the second player wrote in the main menu ("Player 2" if there is none)
+    static string SecondPlayerName(string firstName)
+    {
+        string name = PlayerPrefs.GetString("Player2Name", "").Trim();
+        if (name.Length == 0 || string.Equals(name, firstName, System.StringComparison.OrdinalIgnoreCase))
+            return "Player 2";
+        return name;
+    }
+
+    // The character that the second player chose in the main menu (never the same as the first player's)
+    int SecondPlayerCharacter()
+    {
+        int character = PlayerPrefs.GetInt("Player2Character", -1);
+        if (character < 0 || character >= characterPrefabs.Length || character == playerCharacters[0])
+            return OtherCharacter(playerCharacters[0]);
+        return character;
     }
 
     // The second player (or the computer) gets another character picture in the leaderboard
@@ -181,12 +205,14 @@ public class ChessGameManagerScript : MonoBehaviour
         ChessPieceScript piece = go.AddComponent<ChessPieceScript>();
         piece.Setup(id, type, side, square);
 
-        if (type == ChessPieceType.King && side == ChessSide.White)
+        // The king of a human player is the character that this player chose in the main menu:
+        // always the white king, and the black king in a game of two players
+        if (type == ChessPieceType.King && isHuman[(int)side])
         {
-            // The character chosen in the main menu is the white king
-            piece.SetCharacter(characterPrefabs[playerCharacters[0]], characterScale, whiteTint);
-            piece.SetBadge(kingBadge, spriteMaterial);
-            piece.CreateBase(pieceBaseMaterial, whiteBaseColor);
+            bool white = side == ChessSide.White;
+            piece.SetCharacter(characterPrefabs[playerCharacters[(int)side]], characterScale, white ? whiteTint : blackTint);
+            piece.SetBadge(white ? kingBadge : blackKingBadge, spriteMaterial);
+            piece.CreateBase(pieceBaseMaterial, SideColor(side));
         }
         else
         {
@@ -202,7 +228,8 @@ public class ChessGameManagerScript : MonoBehaviour
 
     IEnumerator GameLoop()
     {
-        hud.ShowTurn("Get ready!", "Your chosen character is the white king");
+        hud.ShowTurn("Get ready!", isHuman[1] ? "Your chosen characters are the kings"
+            : "Your chosen character is the white king");
         hud.ShowMessage("Get ready!", normalMessageColor);
         yield return StartWave();
 

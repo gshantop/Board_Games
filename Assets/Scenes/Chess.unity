@@ -27940,12 +27940,14 @@ MonoBehaviour:
   - {fileID: 5373325001588439718, guid: 4366ace32eaf849c4281b00b849379a6, type: 3}
   characterScale: 1.6
   kingBadge: {fileID: 21300000, guid: d276f742f16d387e701efa92f8790e3a, type: 3}
+  blackKingBadge: {fileID: 21300000, guid: 0715340dff616b3a86c00668db4499e5, type: 3}
   spriteMaterial: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   modelScale: 0.95
   pieceBaseMaterial: {fileID: 2100000, guid: 3169230aed8a19d24855e477d5865301, type: 2}
   whiteBaseColor: {r: 0.54, g: 0.47, b: 0.36, a: 1}
   blackBaseColor: {r: 0.22, g: 0.18, b: 0.25, a: 1}
   whiteTint: {r: 1, g: 1, b: 1, a: 1}
+  blackTint: {r: 1, g: 1, b: 1, a: 1}
   labelFont: {fileID: 11400000, guid: 9fbfb72e1d783414c8bdef3692f20380, type: 2}
   whiteGraveyard: {x: -5, y: 0, z: -3.3}
   blackGraveyard: {x: 5, y: 0, z: 3.3}

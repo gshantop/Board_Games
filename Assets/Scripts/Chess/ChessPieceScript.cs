@@ -5,6 +5,7 @@ using UnityEngine;
 // One chess piece on the board.
 // The white king is the character chosen in the main menu: a flat animated picture (2.5D)
 // that stands on a round base and has a crown badge above its head.
+// In a game of two players the black king is the character of the second player.
 // All other pieces are simple 3D chess pieces made of basic shapes (see ChessPieceModels).
 // The coroutines move the piece: walk, run, jump, slide back, teleport, attack,
 // fly off the board, freeze and turn into a queen.
@@ -16,7 +17,7 @@ public class ChessPieceScript : MonoBehaviour
     public int square = -1;
     public bool captured;
 
-    [Header("Character (the white king)")]
+    [Header("Character (the white king, and the black king in a game of two players)")]
     // The sprite pivot is in the middle of the picture, the feet are this far below it (in sprite units)
     public float feetOffset = 3f;
     // How high above the feet the badge floats (in sprite units)
@@ -26,6 +27,9 @@ public class ChessPieceScript : MonoBehaviour
     // the feet and the pieces behind the king can not hide the badge
     public float characterPull = 0.35f;
     public float badgePull = 1.5f;
+    // The badge is never higher on the screen than this (0.8 = 80% of the screen height from the bottom):
+    // above it are the turn banner and the hint. A king at the far side of the board gets the badge on his head.
+    public float badgeScreenTop = 0.8f;
 
     [Header("All pieces")]
     // How big a captured piece is at the side of the board
@@ -36,7 +40,7 @@ public class ChessPieceScript : MonoBehaviour
     public Color hitColor = new Color(1f, 0.25f, 0.2f, 1f);
     public Color capturedColor = new Color(0.55f, 0.55f, 0.55f, 1f);
 
-    // The character (only the white king has one)
+    // The character (only a king can have one)
     Transform character;
     Animator animator;
     SpriteRenderer body;
@@ -98,7 +102,7 @@ public class ChessPieceScript : MonoBehaviour
         gameObject.name = side + "_" + ChessGame.PieceName(type) + "_" + id;
     }
 
-    // Creates the character (the white king)
+    // Creates the character (the white king, and the black king in a game of two players)
     public void SetCharacter(GameObject prefab, float scale, Color newTint)
     {
         tint = newTint;
@@ -257,6 +261,20 @@ public class ChessPieceScript : MonoBehaviour
             badge.rotation = cam.transform.rotation;
             keep = PullToCamera(badge, ground + up * badgeOffset * height, badgePull, cam);
             badge.localScale = badgeScale * keep;
+            KeepBelowScreenTop(badge, cam);
+        }
+    }
+
+    // Moves a picture down (on the screen) if it is higher than badgeScreenTop.
+    // It stays at the same distance from the camera, so its size on the screen does not change.
+    void KeepBelowScreenTop(Transform picture, Camera cam)
+    {
+        Vector3 screen = cam.WorldToScreenPoint(picture.position);
+        float top = cam.pixelRect.y + cam.pixelHeight * badgeScreenTop;
+        if (screen.y > top)
+        {
+            screen.y = top;
+            picture.position = cam.ScreenToWorldPoint(screen);
         }
     }
 
