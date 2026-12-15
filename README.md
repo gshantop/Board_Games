@@ -35,6 +35,9 @@ Spēlētājs izvēlas vienu no 7 animētiem tēliem, ievada vārdu un pēc tam i
 
 ## Spēles izvēle
 
+<img width="1710" height="834" alt="image" src="https://github.com/user-attachments/assets/895677a7-4a88-4821-8953-8278e1a45782" />
+
+
 Galvenajā izvēlnē: **START** → izvēlies tēlu, ievadi vārdu (vismaz 3 burti) un spēlētāju skaitu → **PLAY**.
 Atveras jauna izvēlne ar virsrakstu `<vārds>, choose a game!`:
 
@@ -107,6 +110,9 @@ tabulā augstāk ir ātrākā spēle. Rezultāti tiek glabāti failā
 
 ## Šahs – spēles noteikumi
 
+<img width="1714" height="833" alt="image" src="https://github.com/user-attachments/assets/23590342-b5e3-4492-8f17-bd4436b6b4ba" />
+
+
 Spēlē darbojas **visi parastie šaha noteikumi**: visu figūru gājieni, šahs un mats, rokāde, sišana garāmejot
 (*en passant*), bandinieka pārvēršanās (vienmēr par dāmu), pats, kā arī neizšķirts pēc 50 gājieniem bez sitiena
 un bandinieka gājiena, pēc trīsreiz atkārtotas pozīcijas vai tad, ja nevienam nav pietiekami daudz figūru, lai
@@ -124,6 +130,10 @@ pieliktu matu. Gājiens nav atļauts, ja pēc tā (kopā ar maģiskā laukuma ef
   (1,2 sekundēs), tāpēc baltie galdiņu redz no balto puses, bet melnie – no melno puses, un savas figūras
   vienmēr ir tuvāk. Burti a–h un cipari 1–8 uz rāmja pāriet uz spēlētāja pusi, lai tos varētu izlasīt.
   Pret datoru kamera vienmēr paliek balto pusē.
+  <img width="1705" height="831" alt="image" src="https://github.com/user-attachments/assets/379914a9-88e6-4052-97b7-be10e44ca920" />
+
+  <img width="1718" height="826" alt="image" src="https://github.com/user-attachments/assets/3c9c700f-a955-4c38-aa96-02a5b86b9e30" />
+
 
 ### Figūras
 
@@ -163,74 +173,12 @@ Visām figūrām ir vienāda apaļa pamatne. Nosistās figūras aizlido uz galdi
   kuram ir gājiens, rāda arī uzraksts ekrāna augšā un iekrāsotā spēlētāja rinda.
 - Kamēr galdiņš griežas, klikšķi netiek pieņemti; pauzes laikā griešanās apstājas.
 
-### Animācijas
-
-| Notikums | Karalis-tēls | 3D figūras |
-|----------|--------------|------------|
-| gājiens par 1–2 laukumiem | Walk | pagriežas uz gājiena pusi un iet ar maziem lēcieniem |
-| garāks gājiens (3 un vairāk laukumu) | Run | ātrāki lēcieni, figūra noliecas uz priekšu |
-| zirdziņš | – | lēciens pa loku pāri citām figūrām, gaisā figūra izstiepjas |
-| sitiens | Attack | uzbrucējs pieiet klāt un šūpojas uz priekšu; nosistā figūra nosarkst, griežas gaisā un aizlido uz galdiņa malu; konfeti, kamera nodreb |
-| šahs | karalis – Hurt | 3D karalis nosarkst, noliecas atpakaļ un trīc |
-| rokāde | karalis aiziet (Walk) | tornis pārlec pāri karalim |
-| bandinieka pārvēršanās | – | figūra griežas, kļūst plāna un pārvēršas par dāmu |
-| atspere | lēciens uz priekšu | lēciens uz priekšu |
-| lava | Hurt, atgrūž atpakaļ | nosarkst, noliecas atpakaļ un ar lēcieniem slīd atpakaļ; kamera nodreb |
-| portāls | saraujas, griežas un parādās otrā portālā | saraujas, griežas un parādās otrā portālā |
-| ledus | – (karalis nesasalst) | figūra kļūst gaiši zila, virs tās "ICE 2", "ICE 1" |
-| spēles beigas | uzvara – Attack, zaudējums – Hurt | uzvarētāji šūpojas uz priekšu, zaudētāji noliecas atpakaļ; konfeti |
-
-Atsperes, lavas, portāla un ledus animācijas ir redzamas tikai tad, ja maģiskie laukumi ir ieslēgti.
-
-Galdiņa laukumi iespiežas, kad uz tiem nolec figūra. Ar maģiskajiem laukumiem monētas griežas, kristāli mirdz un, kad
-tos paņem, aizlido; maģisko laukumu ikonas kustas (atspere lēkā, portāls griežas, lava pulsē, ledus mirgo).
-
-### Galdiņš, maģiskie laukumi un bonusi
-
-Galdiņš ir parasts melnbalts – balti un melni marmora laukumi – un uz tā nav bonusu: spēlē parastu šahu.
-Kamera skatās uz galdiņu slīpi (44° pret galdiņu) ar šauru skata leņķi (30°): figūras redzamas no sāniem, tāpēc
-pēc formas var saprast, kura ir kura (torņa zobi, zirga galva, dāmas kronis, karaļa krusts), un galdiņš aizņem
-lielāko ekrāna daļu, bet augšējā rinda paliek zem uzraksta par gājienu. Pēdējo gājienu panelis labajā pusē ir neliels
-(7 pēdējie gājieni), lai nosistās figūras galdiņa malā nepaslēptos zem tā. Uz šaurākiem ekrāniem (4:3, 16:10)
-`CameraFitScript` kameras leņķi palielina, lai galdiņš netiktu nogriezts.
-
-**Galdiņa pagriešana divu spēlētāju spēlē.** Kamera ir objekta `CameraPivot` bērns; šis objekts stāv galdiņa vidū
-un divu spēlētāju spēlē pēc katra gājiena pagriežas par pusapli (`ChessCameraScript`): lēni sākumā un beigās,
-ātrāk vidū, vienmēr uz to pašu pusi – it kā ejot apkārt galdam. Griežas tikai `CameraPivot`, bet kamera savā vietā
-tajā nemainās, tāpēc kameras trīcēšana un `CameraFitScript` strādā tāpat kā iepriekš. Griešanās ātrums ņem vērā
-iestatījumu MOVE SPEED. Pagriešanu var izslēgt: ainā **Chess** objekta `ScriptHolder` komponentē
-**Chess Game Manager Script** jānoņem atzīme **Turn Board For Two Players**.
-
-**Maģiskie laukumi un bonusi** pēc noklusējuma ir izslēgti. Tos var ieslēgt Unity inspektorā: ainā **Chess** objekta
-`ScriptHolder` komponentē **Chess Game Manager Script** jāatzīmē **Magic Squares**. Tad uz galdiņa parādās
-krāsaini laukumi, kristāli un monētas, kas spēli paātrina vai palēnina, un ekrāna kreisajā pusē – to leģenda:
-
-| Laukums / bonuss | Kur | Efekts |
-|------------------|-----|--------|
-| **Atspere** (zāle) | c4, f5 | labais: figūra uzreiz aizlec 2 laukumus uz priekšu (pāri figūrām); ja tur ir aizņemts – 1 laukumu, ja arī tur – paliek |
-| **Lava** | f4, c5 | kaitīgais: figūru atgrūž līdz 2 laukumiem atpakaļ (līdz pirmajam aizņemtajam laukumam); bandinieku neatgrūž uz pirmo rindu |
-| **Portāls** (violets) | a4 ↔ h5 | figūra pārceļas uz otru portālu, ja tas ir brīvs; uz priekšu – labais, atpakaļ – kaitīgais |
-| **Ledus** | d3, e6 | kaitīgais: figūra sasalst un nevar iet 2 sava spēlētāja gājienus (bet joprojām apdraud laukumus un var pieteikt šahu); karalis nesasalst |
-| **Kristāls** | g4, b5 | paātrina spēli: spēlētājs uzreiz izdara vēl vienu gājienu (ja gājiens nepieteica šahu) |
-| **Monēta** | e4, d5, b3, g6 | +10 punkti tam, kurš to paņem |
-
-Maģiskais laukums darbojas tai figūrai, kura beidz gājienu uz tā (rokādē laukumi nedarbojas), un tikai vienu reizi
-gājienā: ja atspere aizsūta figūru uz lavu, lava vairs nedarbojas. Bandinieks, kuru atspere aizsūta uz pēdējo rindu,
-kļūst par dāmu. Kristāls vai monēta pazūd, kad figūra apstājas uz tā laukuma. Laukumi izvietoti simetriski,
-tāpēc abiem spēlētājiem ir vienādas iespējas.
 
 ### Punktu aprēķins (Šahs)
 
-```
 punkti = 100 par uzvaru (40 par neizšķirtu)
        + 5 × nosisto figūru vērtība (bandinieks 1, zirdziņš 3, laidnis 3, tornis 5, dāma 9)
        − 1 par katrām 10 spēles sekundēm
-
-tikai ar maģiskajiem laukumiem vēl:
-       + 15 par katru kristālu un labo laukumu (atspere, portāls uz priekšu)
-       + 10 par katru monētu
-       − 10 par katru kaitīgo laukumu (lava, ledus, portāls atpakaļ)
-```
 
 Punkti nevar būt mazāki par 0, pauzes laiks netiek skaitīts. Spēles beigu logā redzams, no kā sastāv punkti.
 
@@ -291,93 +239,3 @@ Cirkā: Walk – pārvietojoties, Run – uz āboliņa laukuma, Hurt – uz kait
 Attack – uz labā laukuma un uzvarot. Datora spēlētāji saņem citus tēlus nekā cilvēks.
 Šahā tās izmanto baltais karalis (izvēlētais tēls): Walk / Run – gājieni, Attack – sitiens un uzvara, Hurt – šahs, lava un zaudējums.
 Lēcieni, atgrūšana, teleportācija, sasalšana un krišana ir veidota ar kodu (`ChessPieceScript.cs`).
-
-## Skaņas
-
-Peles klikšķi un uzbraukšana uz pogām, kauliņa kratīšana un atsitiens, soļi, labais / kaitīgais
-laukums, gājiena maiņa, uzvara / zaudējums, fona mūzika.
-Šahā arī: figūras izvēle, sitiens, šahs, nepareizs klikšķis, lēciens, sasalšana, bandinieka pārvēršanās,
-portāls un monēta.
-
-## Šaha kods
-
-| Fails (`Assets/Scripts/Chess/`) | Ko dara |
-|------|---------|
-| `ChessTypes.cs` | kopīgie tipi: figūras, maģiskie laukumi, gājiens, gājiena rezultāts |
-| `ChessBoardState.cs` | galdiņa stāvoklis un visi noteikumi (atļautie gājieni, šahs, rokāde, maģiskie laukumi) – bez Unity |
-| `ChessGame.cs` | spēles gaita: gājienu vēsture, statistika, mats, pats un neizšķirts |
-| `ChessBot.cs` | datora spēlētājs (minimax ar alfa-beta nogriešanu) |
-| `ChessGameManagerScript.cs` | klikšķi, datora gājieni, animāciju secība, ziņas, galdiņa pagriešana divu spēlētāju spēlē un spēles beigas |
-| `ChessCameraScript.cs` | kamera galdiņa vidū: divu spēlētāju spēlē aiziet apkārt galdiņam pie tā spēlētāja, kuram ir gājiens |
-| `ChessBoardScript.cs`, `ChessSquareScript.cs`, `ChessItemScript.cs` | galdiņš, laukumi (izgaismojums, ikonas, marķieri), burti un cipari uz rāmja (pagriežas pret spēlētāju), monētas un kristāli |
-| `ChessPieceScript.cs` | viena figūra (baltais karalis – izvēlētais tēls, divu spēlētāju spēlē arī melnais; pārējās – 3D figūras): iešana, lēcieni, atgrūšana, teleportācija, sasalšana, nosišana, pārvēršanās |
-| `ChessPieceModels.cs` | vienkāršās 3D figūras no Unity pamatformām: bandinieks, zirdziņš, laidnis, tornis, dāma, karalis |
-| `ChessHudScript.cs`, `ChessScoreScript.cs` | teksti uz ekrāna un punktu aprēķins |
-
-Noteikumi (`ChessTypes`, `ChessBoardState`, `ChessGame`, `ChessBot`) neizmanto Unity – Unity skripti tikai parāda
-to, ko noteikumi izlēma (`ChessMoveResult`), tāpēc noteikumus var pārbaudīt ar automātiskiem testiem.
-
-## Testi
-
-`Tests/ChessRulesTests.cs` – 33 automātiskie testi šaha noteikumiem: gājienu skaits pazīstamās pozīcijās (*perft*),
-mats, pats, pārvēršanās, sišana garāmejot, rokāde, neizšķirti, parastais galdiņš bez maģiskajiem laukumiem un bonusiem,
-katrs maģiskais laukums, kristāli un monētas,
-statistika, datora gājieni un pilnas datora pret datoru spēles. Palaišana (vajag Mono: `mcs` un `mono`):
-
-```
-sh Tests/run_tests.sh
-```
-
-Rezultāts: `Passed: 33   Failed: 0`. Testi atrodas ārpus mapes `Assets`, tāpēc Unity tos nekompilē.
-
-Galdiņa pagriešanu pārbauda ar roku (Play režīmā, izvēlne → CHESS 2 spēlētājiem):
-
-1. Pēc balto gājiena kamera aiziet apkārt galdiņam, melnās figūras ir tuvāk, burti un cipari ir lasāmi, zvaigzne ir virs melnā karaļa.
-2. Pēc melno gājiena kamera atgriežas balto pusē (turpina griezties uz to pašu pusi).
-3. Kamēr galdiņš griežas, klikšķis uz figūras neko nedara; ar ESC pauze aptur griešanos, CONTINUE to turpina.
-4. MOVE SPEED 2x – griešanās ir divreiz ātrāka; pēc sitiena kamera nodreb un paliek savā vietā.
-5. Spēlē pret datoru kamera negriežas.
-
-Otrā spēlētāja izvēli pārbauda ar roku (Play režīmā, ainā MainMenu):
-
-1. START → vārds → PLAY → **CHESS – 2 players on one computer**: atveras tēlu izvēle ar uzrakstu
-   `Player 2 - the black king`, vārda laukā ir `Player 2 name...` (vai iepriekšējā otrā spēlētāja vārds),
-   spēlētāju skaita izvēle nav redzama.
-2. Ar bultiņām pa labi un pa kreisi pirmā spēlētāja tēls netiek parādīts.
-3. PLAY ar 1–2 burtiem → `Player 2 - the name needs 3 letters`; ar pirmā spēlētāja vārdu (arī ar citiem lielajiem
-   vai mazajiem burtiem) → `Player 2 - choose another name`; spēle nesākas.
-4. X → atpakaļ uz spēles izvēli; tad BACK → pirmā spēlētāja tēls, vārds un spēlētāju skaits ir tādi paši kā
-   iepriekš; X tēlu izvēlē → atpakaļ uz galveno izvēlni.
-5. Ar pareizu vārdu PLAY atver šahu: melnais karalis ir otrā spēlētāja tēls uz tumšas pamatnes ar tumšu ženkliņu,
-   otrā spēlētāja vārds ir spēlētāju sarakstā un uzrakstā par gājienu; pēc spēles abi spēlētāji ir sasniegumu
-   tabulā (CHESS) ar saviem tēliem.
-6. Pēc spēles atkal izvēloties CHESS 2 spēlētājiem, tiek piedāvāts tas pats otrais spēlētājs un tēls.
-
-## Palaišana un būvēšana
-
-- Unity versija: **6000.0.49f1** (Universal Render Pipeline).
-- Atver projektu Unity Hub, atver ainu `Assets/Scenes/MainMenu.unity` un spied Play.
-- Būvēšana: *File → Build Profiles → Windows → Build*. Ainu secība (Build Settings):
-  MainMenu, Settings, Circus, Chess, Leaderboard.
-- Gatavā spēle (zip arhīvs ar būvi) tiek publicēta GitHub sadaļā **Releases**.
-
-## Git zari
-
-| Zars | Saturs |
-|------|--------|
-| `master` | spēle Cirks |
-| `chess` | šaha aina, spēles izvēles izvēlne, atsevišķas Cirka un Šaha sasniegumu tabulas ar RESET |
-
-## Izmantotie resursi
-
-- 2D Casual UI HD (UI pogas, paneļi, ikonas)
-- Sugar World (konfektes, piparkūku lācis, saldumu koki)
-- Cartoon Clouds clip art (mākoņi)
-- 25+ Free Stylized Textures – Game Buffs (laukumu, arēnas un ūdens tekstūras)
-- Dice d6 game ready PBR (3D kauliņš)
-- Pixel Cursors (kursori)
-- Free UI Click Sound Pack (skaņu efekti), Casual & Relaxing Game Music (mūzika)
-- Customizable skybox (debesis)
-- 2D tēlu spraiti (EvilMan, Fallen Angels, Golem, Orc, Warrior)
-- TextMeshPro, fonti Masa Boo un Bangers
-- Šaha figūru nozīmītes, maģisko laukumu ikonas un gājienu marķieri – izveidoti šim projektam (`Assets/Sprites/Chess`)
